@@ -1,1 +1,833 @@
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<title>Chapter 2 — that night | OMN | RotaRS</title>
+
+<link rel="stylesheet" href="../../../style.css?v=5">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #211811;
+  color: #e9ddcc;
+  font-family: "Noto Serif TC", serif;
+}
+
+.chapter-main {
+  min-width: 0;
+  padding-top: calc(var(--header-height, 100px) + 40px);
+  padding-bottom: 90px;
+}
+
+/* =========================
+   上方章節導覽
+========================= */
+
+.chapter-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.chapter-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+.chapter-navigation a:hover {
+  color: #fff2df;
+}
+
+.chapter-navigation a:focus-visible {
+  outline: 2px solid #c9b69b;
+  outline-offset: 5px;
+}
+
+/* =========================
+   羊皮紙閱讀區
+========================= */
+
+.chapter-paper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 65px 65px 75px;
+
+  background-color: #c7b49a;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(246,231,208,.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #d3c1a8 0%,
+      #c7b49a 52%,
+      #b8a187 100%
+    );
+
+  border: 1px solid #8c745d;
+
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 35px rgba(84,59,39,.06);
+}
+
+.chapter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(91,65,45,.35);
+  pointer-events: none;
+}
+
+/* =========================
+   章節標題
+========================= */
+
+.chapter-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.chapter-series {
+  margin: 0 0 24px;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.chapter-number {
+  margin: 0 0 12px;
+  color: #725844;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-title {
+  margin: 0;
+  color: #35251c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.chapter-heading-rule {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: rgba(91,65,45,.5);
+}
+
+/* =========================
+   正文
+   保留原稿換行、空格及空行
+========================= */
+
+.chapter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  color: #382a21;
+  font-family: "Noto Serif TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.25;
+  letter-spacing: .5px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   場景分隔符號
+========================= */
+
+.scene-break {
+  display: block;
+  margin: 48px auto;
+  text-align: center;
+  color: #80654e;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 8px;
+  user-select: none;
+}
+
+/* =========================
+   章節結尾
+========================= */
+
+.chapter-ending {
+  margin: 65px auto 0;
+  text-align: center;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   下方章節導覽
+========================= */
+
+.chapter-bottom-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.chapter-bottom-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.chapter-bottom-navigation a:hover {
+  color: #fff2df;
+}
+
+/* =========================
+   留言區
+========================= */
+
+.chapter-comments {
+  margin-top: 55px;
+  padding: 35px 25px;
+  border: 1px solid rgba(201,182,155,.35);
+  background: rgba(0,0,0,.12);
+}
+
+.chapter-comments h2 {
+  margin: 0 0 12px;
+  color: #e9ddcc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.chapter-comments-description {
+  margin: 0 0 25px;
+  color: #c9b69b;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.chapter-comments iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+  background: transparent;
+}
+
+/* =========================
+   iPad
+========================= */
+
+@media (min-width:701px) and (max-width:1100px) {
+
+  .chapter-paper {
+    padding: 55px 40px 65px;
+  }
+
+  .chapter-content {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+}
+
+/* =========================
+   手機
+========================= */
+
+@media (max-width:700px) {
+
+  .chapter-main {
+    padding-top: calc(var(--header-height,100px) + 25px);
+    padding-bottom: 110px;
+  }
+
+  .chapter-navigation a {
+    font-size: 13px;
+  }
+
+  .chapter-paper {
+    padding: 45px 23px 55px;
+  }
+
+  .chapter-paper::before {
+    inset: 8px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 45px;
+  }
+
+  .chapter-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-number {
+    font-size: 16px;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .chapter-content {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+  }
+
+  .scene-break {
+    margin: 35px auto;
+  }
+
+  .chapter-comments {
+    padding: 25px 12px;
+  }
+
+  .chapter-comments iframe {
+    min-height: 650px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body class="characters-page">
+
+<div class="site">
+
+  <!-- 網站標頭 -->
+
+  <header class="site-header">
+
+    <a href="../../../home.html" class="brand">
+
+      <img
+        src="../../../images/IMG_1497.png"
+        alt="RotaRS Logo"
+        class="brand-logo"
+      >
+
+      <div class="brand-text">
+        <span class="brand-name">RotaRS</span>
+        <span class="brand-subtitle">THE LITERARY ARCHIVE</span>
+      </div>
+
+    </a>
+
+  </header>
+
+  <!-- 側邊導覽 -->
+
+  <aside class="sidebar">
+
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+
+      <a href="../../../home.html" class="nav-link">
+        HOME
+      </a>
+
+      <a href="../../../library.html" class="nav-link">
+        LIBRARY
+      </a>
+
+      <a href="../../../characters.html" class="nav-link">
+        CHARACTERS
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">ROTA SILVER</div>
+
+  </aside>
+
+  <!-- 主要閱讀區 -->
+
+  <main class="main-content chapter-main">
+
+    <nav class="chapter-navigation">
+
+      <a href="../novel-omn.html">
+        ← BACK TO OMN
+      </a>
+
+      <a href="omn-01.html">
+        PREVIOUS · CHAPTER 1
+      </a>
+
+    </nav>
+
+    <article class="chapter-paper">
+
+      <header class="chapter-heading">
+
+        <p class="chapter-series">OMN</p>
+
+        <p class="chapter-number">CHAPTER 2</p>
+
+        <h1 class="chapter-title">that night</h1>
+
+        <div
+          class="chapter-heading-rule"
+          aria-hidden="true"
+        ></div>
+
+      </header>
+
+      <!-- =========================
+           小說正文開始
+      ========================= -->
+
+      <div class="chapter-content" id="chapter-content"></div>
+
+<script type="text/plain" id="chapter-original">
+
+第二章 that night
+
+飯店頂樓的酒吧幾乎懸在城市之上
+
+整面落地窗沒有遮擋，紐約夜景像一片鋪展開來的光海，遠處的橋、街道的車流、建築的燈火，全都在視線裡緩慢流動
+
+這裡比樓下安靜許多，音樂低得像空氣的一部分，說話聲也被刻意壓低，像每個人都默契地維持著某種距離
+
+「晚上好，想喝點什麼？」
+
+「一杯伏特加蘇打，謝謝」
+
+阿格妮絲坐在吧檯前，手指輕輕扣著桌面，視線沒有急著落在酒單上，而是先掃過整個空間——出口在哪、客人分布、誰是常客、誰只是過客
+
+酒保動作俐落地準備飲品，冰塊落入玻璃杯的聲音清脆，氣泡水沖下去時冒出的細密氣泡在燈光下閃了一下
+
+她身上的香氣很淡，但乾淨，帶著一點冷調的花香，在這樣的距離剛好被旁邊的男人捕捉到
+
+男人沒有轉頭
+
+只是端起手中的純威士忌，杯緣靠在唇邊的瞬間，視線微微側了一點
+
+他看她的方式很輕，像是不打算被發現，但還是被發現了
+
+酒保將杯子放到阿格妮絲面前
+
+她的手指自然地搭上杯身，微涼的觸感讓她稍微回神
+
+她交疊起雙腿，身體微微側向窗邊，像是把自己放進這個畫面裡，而不是成為焦點
+
+她啜了一口酒，氣泡在舌尖炸開，帶著酒精的微刺，剛好
+
+「很美對吧」聲音從側邊落下來，低而不急
+
+阿格妮絲轉頭
+
+男人就坐在她旁邊，一身深色西裝，整體線條乾淨，但又帶點不屬於這個場合的隨性
+
+她沒有馬上回答，而是先看了他一眼，再看回窗外
+
+「是啊」她說，「很少有這種角度看整個紐約」
+
+男人輕輕晃了一下杯子，琥珀色的酒液貼著杯壁滑動
+
+「不過妳出現之後，就讓人忘了外面」
+
+阿格妮絲的手指停了一瞬
+
+她轉回來，眼神沒有退
+
+「噢？」她舉起杯子，「我打擾到你的視線了嗎？那我很抱歉」語氣輕，但帶著一點試探
+
+男人笑了一下，「不是打擾」他說，「是讓人分心」他的聲音不大，但靠得剛好，讓人不得不聽清楚
+
+阿格妮絲微微瞇起眼，看著他
+
+「這算稱讚嗎？」她問
+
+男人沒有馬上回答問題
+
+反而慢慢喝了一口酒，讓那股烈度在嘴裡停了一下才吞下去
+
+「要多低的機率」他開口，「才會在剛到紐約的第一天、第一杯酒，就遇到像妳這樣的人」
+
+他的語氣帶著一點懶，一點真，不像刻意準備過的話
+
+阿格妮絲看著他，這次是真的笑了
+
+她舉起杯子，輕輕往他的方向碰了一下空氣
+
+「那我不介意在你第一天的紐約記憶裡，留下一點位置」
+
+她喝了一口，然後才補了一句
+
+「今天是我的幸運日」
+
+男人的眼神在她臉上停了一秒
+
+「是嗎？」
+
+他把空杯往前推，交給酒保「那第二杯我請」
+
+阿格妮絲低頭看了一眼自己的杯子，氣泡已經慢了一點
+
+她像是真的在思考「我本來只打算喝一杯」
+
+她語氣不急，然後抬頭看他
+
+「不過既然今天是我的幸運日……再一杯應該沒關係」
+
+男人點了一下頭，沒有多說
+
+酒保重新開始調酒
+
+氣氛在兩人之間慢慢穩住，不再是試探，而是默契地往同一個方向滑
+
+「你說你剛來紐約？」阿格妮絲開口
+
+她的身體稍微轉向他，距離縮短了一點點
+
+男人點頭，「因為工作」
+
+「旅遊會比較輕鬆一點」她說，「工作通常不會讓人有心情來這種地方」
+
+「我確實不太適合樓下那種場合」他輕輕一笑
+
+阿格妮絲愣了一下，「等等，你知道樓下？」
+
+男人側頭看她，「我有認識的人在下面」
+
+他沒有說是誰
+
+「但我不太擅長應付那種場合」
+
+阿格妮絲笑了一下，「那你選對地方了」
+
+她晃了一下杯子「那裡光是走一圈，就會讓人胃不舒服」
+
+男人看著她，像是捕捉到什麼
+
+「妳有吃東西嗎？」問題來得很突然
+
+阿格妮絲愣了一下，然後笑了，「我有吃一些甜點，不至於空腹喝酒」
+
+她的眼神稍微柔了一點「我有點意外你會問這個」
+
+男人輕輕哼了一聲，「在請妳第二杯之前，至少要確定妳不會倒在這裡」
+
+語氣很淡，但帶著一點真心的在意
+
+阿格妮絲的手指輕輕托著下巴，看著他
+
+「放心」她說，「我只要清醒到能走回樓下我訂的房間就好」
+
+這句話說出口的時候，她自己也感覺到那一點點界線被踩過去
+
+男人的眼神變了。不是變深，是變近
+
+距離在無聲之中被縮短，她看著他
+
+那種危險的感覺開始慢慢浮上來——不是不安，是刺激
+
+酒精在血液裡擴散，她的判斷還在，但選擇開始偏向另一邊
+
+她放下杯子，指尖輕輕敲了一下桌面
+
+「我有兩個關於你的問題」她視線沒有移開，聲音壓低了一點「但我只想知道其中一個答案」
+
+男人側頭看她，「說說看」
+
+她微微靠近「你要告訴我你的名字——」
+
+她停了一下，眼神帶著一點明顯的挑意
+
+「或者是你的房間號碼」
+
+空氣像被拉緊，男人看著她，沒有馬上說話
+
+他把杯子裡最後一口酒喝掉，喉結動了一下，然後放下杯子
+
+「吉姆」他說，聲音比剛才更低一點
+
+阿格妮絲的眼神閃了一下，她原本以為他會避開甚至已經準備好收回那句話
+
+她微微別開頭，像是要把剛剛的挑逗當成一個玩笑
+
+但下一秒——
+
+他的手落在她腰間，她整個人輕輕僵了一瞬，呼吸亂了一點點
+
+「至於房間——」他的身體靠近
+
+聲音幾乎貼在她耳邊
+
+「我可以直接帶妳過去」
+
+那一瞬間，她沒有後退，也沒有拒絕
+
+她只是看著他，眼神裡那點理性還在，但已經不再主導
+
+她輕輕吸了一口氣，然後笑了一下
+
+「我想……」
+
+聲音比剛才更輕
+
+「這是個不錯的選擇」
+
+     <div class="scene-break" aria-hidden="true">✦</div>
+
+
+門關上的那一刻，聲音被隔絕在外
+
+阿格妮絲還來不及多想，背已經被壓向牆面，冰冷的觸感透過肌膚滲進來，讓她微微顫了一下
+
+她仰起頭
+
+下一秒，吉姆的唇已經貼上她的側頸
+
+不是急躁的掠過，而是停留、含住、慢慢吮吻，帶著一點試探，又像是在確認她的反應
+
+她的呼吸瞬間亂了
+
+吉姆的手沿著她的背往下滑，掌心貼著她的曲線，指尖順著脊椎停留了一瞬，然後扣住禮服的拉鍊
+
+細微的聲音在安靜的空間裡被放大，布料一點一點鬆開
+
+冷空氣貼上她剛被吻熱的肌膚，她忍不住吸了一口氣
+
+禮服滑落的速度比她想像得快，順著身體曲線墜到腳邊
+
+阿格妮絲咬住下唇，臉頰的熱意幾乎藏不住
+
+她的手抬起來，落在吉姆後頸，指尖收緊了一點，像是在抓住什麼
+
+低頭的瞬間，她看見他埋進自己胸前
+
+那種濕熱的觸感讓她整個人一瞬間僵住，又很快鬆開
+
+「嗯……」
+
+聲音壓得很低，卻還是溢出來
+
+她的身體開始發熱，不只是皮膚，而是從裡面慢慢擴散開來的熱
+
+那種被挑起的慾望不是突然爆發，而是一層一層被推上來
+
+她知道自己在往哪裡走，也沒有停下來的打算
+
+她挺起胸，手指貼上他的臉側，像是要更貼近他
+
+另一隻手往下滑，摸到他的腰間，試著解開那條扣得嚴實的皮帶
+
+動作帶著一點急，也帶著一點不熟練的急促
+
+吉姆低低笑了一聲，沒有阻止
+
+下一秒，他的手已經托住她的臀，力道穩而確定
+
+她被整個抱起來，身體一瞬間失去重心，又被放到旁邊的檯桌上
+
+冰冷的桌面貼上她的大腿，她忍不住縮了一下
+
+但他沒有給她太多時間適應
+
+她傾身貼上去，唇主動去找他的
+
+輕輕舔過，試探，又帶著一點挑逗
+
+而他已經順勢褪下下身的束縛
+
+她看著他，唇角微微勾起，那一點笑意裡帶著明顯的慾望
+
+她伸手勾住他的肩，身體往前貼，胸口幾乎沒有距離地貼上他
+
+肌膚相觸的那一瞬間，她呼吸更亂了一點
+
+吉姆的手滑到她腿間
+
+指腹沒有直接侵入，而是先在外側輕輕游移、按壓、挑逗
+
+那種若即若離的觸碰反而更讓人難耐
+
+阿格妮絲的手抓住桌邊，指節微微泛白
+
+她低頭看著他的動作，唇咬得更緊
+
+身體的反應越來越誠實，她忍不住輕顫，呼吸變得斷斷續續
+
+吉姆靠上來，唇落在她肩膀上，輕咬、舔過
+
+她整個人往前貼，手抱住他的背
+
+就在那個瞬間——
+
+她感覺到他貼近，那股明確的、無法忽視的熱度抵上她腿間
+
+沒有預告，直接滑進
+
+「啊——」聲音從喉嚨深處被擠出來
+
+那種突如其來的充實感讓她整個人瞬間繃緊
+
+下一秒又軟下去
+
+酥麻感從下腹炸開，一路往上竄，她幾乎是本能地抱住他
+
+雙腿收緊，勾住他的腰，不讓他離開
+
+「嗯……」他低聲吐氣
+
+手撐在她兩側，身體壓近，那股熱度沒有停
+
+一下一下，穩定地往更深的地方推進
+
+沒有急躁，卻帶著無法忽視的力道
+
+阿格妮絲的呼吸亂得不像自己
+
+她抓著他的背，指尖無意識地用力
+
+身體隨著他的動作起伏，每一下都讓她更失去控制
+
+她低頭貼上他的唇，不是溫柔的吻，而是帶著喘息的貼合
+
+像是在抓住什麼，又像是在讓自己沉下去
+
+她沒有再思考，只剩下身體
+
+還有那一點——她主動選擇的失控
+
+  
+</script>
+
+      <!-- =========================
+           小說正文結束
+      ========================= -->
+
+      <div class="chapter-ending">
+        END OF CHAPTER 2
+      </div>
+
+    </article>
+
+    <!-- 上一章與下一章 -->
+
+    <nav class="chapter-bottom-navigation">
+
+      <a href="omn-01.html">
+        ← PREVIOUS · CHAPTER 1
+      </a>
+
+      <a href="omn-03.html">
+        NEXT · CHAPTER 3 →
+      </a>
+
+    </nav>
+
+    <!-- 留言區 -->
+
+    <section class="chapter-comments">
+
+      <h2>Readers' Notes</h2>
+
+      <p class="chapter-comments-description">
+        Leave your thoughts within the archive.
+      </p>
+
+      <iframe
+        src="https://script.google.com/macros/s/AKfycbzBm39IqxbCQGk3Th2T6lR0eBxl9tFafBmEsKtnKP5paCqUdiP7wb1mpLK53hRLxWLw/exec?chapter=omn-02"
+        title="OMN Chapter 2 Comments"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- 原稿呈現與場景分隔 -->
+
+<script>
+
+const original = document
+  .getElementById("chapter-original")
+  .textContent
+  .replace(/^\n/, "")
+  .replace(/\n$/, "");
+
+const content = document
+  .getElementById("chapter-content");
+
+const sections = original.split("(加一個符號）");
+
+sections.forEach((section, index) => {
+
+  if (index > 0) {
+
+    const separator = document.createElement("span");
+
+    separator.className = "scene-break";
+    separator.textContent = "✦";
+
+    content.appendChild(separator);
+
+  }
+
+  content.appendChild(
+    document.createTextNode(section)
+  );
+
+});
+
+</script>
+
+</body>
+</html>
