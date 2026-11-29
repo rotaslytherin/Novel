@@ -829,5 +829,32 @@ sections.forEach((section, index) => {
 
 </script>
 
+
+   <script>
+const chapterText = document.getElementById("chapter-content");
+
+if (chapterText) {
+  const parts = chapterText.textContent.split(/^[ \t]*✦[ \t]*$/m);
+
+  chapterText.textContent = "";
+
+  parts.forEach((part, index) => {
+    if (index > 0) {
+      const star = document.createElement("span");
+      star.textContent = "✦";
+      star.style.display = "block";
+      star.style.textAlign = "center";
+      star.style.margin = "35px auto";
+      star.style.color = "#80654e";
+      chapterText.appendChild(star);
+    }
+
+    chapterText.appendChild(document.createTextNode(part));
+  });
+}
+</script>
+
 </body>
+
+   
 </html>
