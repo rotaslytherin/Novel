@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<title>Chapter 3 — The Morning After | OMN | RotaRS</title>
+
+<link rel="stylesheet" href="../../../style.css?v=5">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #211811;
+  color: #e9ddcc;
+  font-family: "Noto Serif TC", serif;
+}
+
+.chapter-main {
+  min-width: 0;
+  padding-top: calc(var(--header-height, 100px) + 40px);
+  padding-bottom: 90px;
+}
+
+/* =========================
+   上方章節導覽
+========================= */
+
+.chapter-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.chapter-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+.chapter-navigation a:hover {
+  color: #fff2df;
+}
+
+.chapter-navigation a:focus-visible {
+  outline: 2px solid #c9b69b;
+  outline-offset: 5px;
+}
+
+/* =========================
+   羊皮紙閱讀區
+========================= */
+
+.chapter-paper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 65px 65px 75px;
+
+  background-color: #c7b49a;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(246,231,208,.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #d3c1a8 0%,
+      #c7b49a 52%,
+      #b8a187 100%
+    );
+
+  border: 1px solid #8c745d;
+
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 35px rgba(84,59,39,.06);
+}
+
+.chapter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(91,65,45,.35);
+  pointer-events: none;
+}
+
+/* =========================
+   章節標題
+========================= */
+
+.chapter-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.chapter-series {
+  margin: 0 0 24px;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.chapter-number {
+  margin: 0 0 12px;
+  color: #725844;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-title {
+  margin: 0;
+  color: #35251c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.chapter-heading-rule {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: rgba(91,65,45,.5);
+}
+
+/* =========================
+   正文
+   保留原稿換行、空格及空行
+========================= */
+
+.chapter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  color: #382a21;
+  font-family: "Noto Serif TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.25;
+  letter-spacing: .5px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   星星場景分隔符號
+========================= */
+
+.scene-break {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   章節結尾
+========================= */
+
+.chapter-ending {
+  margin: 65px auto 0;
+  text-align: center;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   下方章節導覽
+========================= */
+
+.chapter-bottom-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.chapter-bottom-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.chapter-bottom-navigation a:hover {
+  color: #fff2df;
+}
+
+/* =========================
+   留言區
+========================= */
+
+.chapter-comments {
+  margin-top: 55px;
+  padding: 35px 25px;
+  border: 1px solid rgba(201,182,155,.35);
+  background: rgba(0,0,0,.12);
+}
+
+.chapter-comments h2 {
+  margin: 0 0 12px;
+  color: #e9ddcc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.chapter-comments-description {
+  margin: 0 0 25px;
+  color: #c9b69b;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.chapter-comments iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+  background: transparent;
+}
+
+/* =========================
+   iPad
+========================= */
+
+@media (min-width:701px) and (max-width:1100px) {
+
+  .chapter-paper {
+    padding: 55px 40px 65px;
+  }
+
+  .chapter-content {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+}
+
+/* =========================
+   手機
+========================= */
+
+@media (max-width:700px) {
+
+  .chapter-main {
+    padding-top: calc(var(--header-height,100px) + 25px);
+    padding-bottom: 110px;
+  }
+
+  .chapter-navigation a {
+    font-size: 13px;
+  }
+
+  .chapter-paper {
+    padding: 45px 23px 55px;
+  }
+
+  .chapter-paper::before {
+    inset: 8px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 45px;
+  }
+
+  .chapter-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-number {
+    font-size: 16px;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .chapter-content {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+  }
+
+  .scene-break {
+    margin: 35px auto;
+  }
+
+  .chapter-comments {
+    padding: 25px 12px;
+  }
+
+  .chapter-comments iframe {
+    min-height: 650px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body class="characters-page">
+
+<div class="site">
+
+  <!-- 網站標頭 -->
+
+  <header class="site-header">
+
+    <a href="../../../home.html" class="brand">
+
+      <img
+        src="../../../images/IMG_1497.png"
+        alt="RotaRS Logo"
+        class="brand-logo"
+      >
+
+      <div class="brand-text">
+        <span class="brand-name">RotaRS</span>
+        <span class="brand-subtitle">THE LITERARY ARCHIVE</span>
+      </div>
+
+    </a>
+
+  </header>
+
+  <!-- 側邊導覽 -->
+
+  <aside class="sidebar">
+
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+
+      <a href="../../../home.html" class="nav-link">
+        HOME
+      </a>
+
+      <a href="../../../library.html" class="nav-link">
+        LIBRARY
+      </a>
+
+      <a href="../../../characters.html" class="nav-link">
+        CHARACTERS
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">ROTA SILVER</div>
+
+  </aside>
+
+  <!-- 主要閱讀區 -->
+
+  <main class="main-content chapter-main">
+
+    <nav class="chapter-navigation">
+
+      <a href="../novel-omn.html">
+        ← BACK TO OMN
+      </a>
+
+      <a href="omn-02.html">
+        PREVIOUS · CHAPTER 2
+      </a>
+
+    </nav>
+
+    <article class="chapter-paper">
+
+      <header class="chapter-heading">
+
+        <p class="chapter-series">OMN</p>
+
+        <p class="chapter-number">CHAPTER 3</p>
+
+        <h1 class="chapter-title">The Morning After</h1>
+
+        <div
+          class="chapter-heading-rule"
+          aria-hidden="true"
+        ></div>
+
+      </header>
+
+      <!-- =========================
+           小說正文開始
+      ========================= -->
+
+      <div class="chapter-content" id="chapter-content"></div>
+
+<script type="text/plain" id="chapter-original">
+
+清晨的光被厚重的窗簾壓得很低，只從邊緣滲進來一點，落在床尾的地毯上，像一層淡得幾乎不存在的灰白。整個房間安靜得過分，連空氣都帶著一點尚未散去的溫度與氣味
+
+阿格妮絲是在一種沉重裡醒來的
+
+她先皺了眉，還沒睜開眼，就感覺到頭部的鈍痛在裡面緩慢擴散，像被什麼東西悶著敲過一樣。喉嚨乾得發緊，舌尖殘留著酒精的苦味，連吞嚥都帶著一點不適
+
+她試著動了一下，身體的回應卻慢了半拍。那不是單純的疲倦，而是一種過度消耗之後的遲鈍，像每一寸肌肉都還沒完全回到自己的位置
+
+她沒有立刻睜開眼，只是讓自己多躺了幾秒，等呼吸慢慢穩下來。直到意識真正浮上來，她才緩緩掀開眼皮
+
+視線先是模糊的。
+
+等焦距慢慢對上，她看到的不是熟悉的簡潔天花板，而是帶著細緻裝飾線條的淺色雕花。她盯著那裡看了兩秒，腦袋慢慢跟上這個畫面
+
+這不是她訂的房間
+
+這個念頭讓她的呼吸微微停了一瞬
+
+她轉動視線，看向四周。床單凌亂，帶著明顯被翻動過的痕跡，空氣裡混著酒精、香水，還有一種不屬於她一個人的體溫殘留。那種氣味並不陌生，反而讓她的身體先於思考給出反應
+
+她的指尖在被單上收緊了一點。
+
+記憶沒有一下子回來，而是從模糊的邊緣開始拼湊。她記得吧檯的燈光，記得杯子裡細密的氣泡，記得有人坐在她身邊，說話的聲音壓得很低，卻讓人無法忽略，然後，是名字
+
+吉姆。
+
+這一次不再模糊，而是清楚地浮上來
+
+她輕輕吸了一口氣，眼神微微變了
+
+畫面開始連起來。那個男人靠近時的距離，剛好踩進她的界線，但沒有讓人想退開。她當時沒有後退，甚至還往前了一點。那不是被動的接受，而是帶著意識的選擇
+
+她閉了一下眼，讓記憶繼續往後推。
+
+門關上的聲音在腦中變得清晰，牆面的冰冷貼上背脊，她仰起頭時呼吸亂掉的那一下，還有之後一切逐漸失去界線的過程。那些片段沒有變得破碎，反而在她清醒之後變得更完整
+
+她很清楚，自己不是醉到失去判斷，她只是沒有阻止
+
+甚至，在某些瞬間，是她主動靠近
+
+她再次睜開眼，視線停在天花板上，沒有露出慌亂的神情。那不是後悔，也不是懊惱，而是一種在快速整理事實之後的冷靜。
+
+就在這時，水聲傳了過來。
+
+她整個人微微僵了一下，然後慢慢把視線轉過去。浴室那扇門沒有完全關上，一道光從門縫透出來，帶著一點潮濕的氣息
+
+這個聲音讓所有還可以模糊帶過的空間瞬間消失
+
+她不是一個人。
+
+阿格妮絲沒有立刻起身，也沒有移開視線。她只是看著那扇門，呼吸已經完全穩住，腦袋也清醒得不能再清醒
+
+她知道裡面是誰，她沒有立刻動，她的腦袋已經完全清醒，甚至清醒過頭
+
+每一個選項幾乎在同一時間被攤開——現在立刻起身、把衣服找回來、迅速穿好、趁對方還在浴室時離開，這是最乾淨、最沒有後續的處理方式。她甚至已經在心裡模擬了動線，門在哪、鞋在哪、手機應該在哪一側的桌面
+
+另一個選項則完全不同
+
+她留下來。
+
+等他走出來，像什麼都沒有動搖過一樣，從容、清醒、甚至可以帶點距離地說早安。那會讓整件事變成一個被掌控過的選擇，而不是一場失控後的狼狽收尾。
+
+她的思緒跑得很快，幾乎沒有停頓
+
+畫面在腦中閃過——那些戲劇裡的橋段，女人慌亂地撿起衣服，踩著高跟鞋跌跌撞撞地離開，頭髮凌亂、眼神閃躲，像做錯了什麼一樣逃走
+
+她輕輕皺了一下眉。
+
+那樣的樣子，與她無關，她不屬於那種倉皇離場的人，她寧願面對，也不會逃
+✦
+這個念頭剛成形，浴室裡的水聲停了，空氣忽然變得很安靜
+
+她的身體微微繃了一下，但表情沒有變
+
+門被打開的聲音不大，她轉過頭
+
+吉姆從裡面走出來，頭髮還濕著，水珠沿著髮梢往下滴，在鎖骨與肩線間留下細微的痕跡。他只圍著一條浴巾，布料隨著步伐輕微晃動，腰間的繩結隨意地繫著，像是並不在意是否完全收整
+
+清晨的光剛好落在他身上，比昨晚更清楚，也更真實
+
+他看見她已經醒了，沒有驚訝，只是很自然地停了一下，像是在確認她的狀態
+
+「早。」他的聲音低，帶著一點剛醒過來的微啞，尾音軟得不像刻意
+
+那一瞬間，阿格妮絲原本在腦中高速運轉的所有計算，全都停了
+
+她看著他。
+
+不是昨晚那種模糊的輪廓，而是在日光下被完整勾勒出來的樣子。五官乾淨，線條分明，眼神沒有侵略性，卻帶著一種讓人無法忽視的存在感
+
+她甚至慢了一拍才意識到自己還在看。
+
+原本盤算好的動線、離開的時機、該不該開口的方式，全都在那一秒被抽掉。她忘了自己剛剛其實在想——要不要逃。
+
+阿格妮絲撐著手肘慢慢坐起身，被單順著動作滑落一點，她卻沒有急著去拉回來，只是看著他，眼神已經重新收斂成她熟悉的那種穩定與從容。
+
+「早。」
+
+她開口，聲音還帶著一點剛醒的低柔，但語氣已經回到她自己
+
+像這一切，從來都在她的掌控之中。
+
+吉姆看向她的時候，眼神是溫的
+
+不是刻意討好，也不是帶著昨晚那種壓低的慾望，而是一種放鬆之後的平靜。但那之中仍然有點什麼沒有完全收起來，像是他清楚記得發生過什麼，也不打算假裝那只是一場模糊的夜晚
+
+那種耐人尋味的停留，讓人無法完全忽略
+
+他沒有多說什麼，視線只在她身上停了一瞬，便轉身往一旁的更衣間走去
+
+衣料摩擦的聲音在安靜的房間裡變得清楚
+
+「我待會有個早會。」他的聲音從裡面傳出來，語氣自然得像只是交代一件日常的行程，「所以會先離開。」
+
+阿格妮絲沒有回話
+
+她仍舊坐在床上，被單裹在身上，只露出鎖骨與肩線。她的手指抓著布料的邊緣，維持著剛好的距離，不讓它滑落，也不顯得刻意
+
+她的目光落在更衣間的方向，聽著他說話
+
+「幫妳叫了早餐，應該等等就會送上來。」他繼續說，「妳可以慢慢休息。」
+
+語氣沒有多餘的關心，也沒有疏離
+
+剛好。
+
+阿格妮絲的呼吸很穩，但思緒卻在運轉。她聽得出來這種分寸——不追問、不定義，也不試圖留下什麼。這種處理方式，反而讓人更難忽視
+
+更衣間的門再次被推開
+
+吉姆走出來的時候，已經換上襯衫與長褲。布料貼合著他的身形，線條俐落，整個人從剛剛帶著水氣的鬆散狀態，轉回一種乾淨、明確的輪廓
+
+像昨晚與現在，被他自己切成兩個層次。
+
+他站在床邊不遠處，低頭戴上手錶，指尖調整錶帶的動作乾脆而準確。光從窗簾縫隙落在他側臉上，讓輪廓更清晰
+
+阿格妮絲看著他，太專注了
+
+專注到她自己都慢了一拍才意識到——她在看
+
+而且看得太久，那一瞬間，她突然覺得自己有點荒謬。甚至，有點像——她自己會嫌棄的那種人。
+
+她的指尖在被單上微微收緊。不行，她不能這樣。
+
+她的思緒瞬間回到正軌，像被自己硬生生拉回來。就在吉姆低頭找領帶的那一瞬間，她幾乎是本能地動了
+
+她掀開被單，動作很快，幾乎沒有發出聲音，腳踩在地毯上時還帶著一點剛醒來的不穩，但她沒有停
+
+她直接往浴室走去，門被輕輕帶上。那一瞬間，她才終於吐出一口氣。
+
+鏡子裡的自己有點陌生。頭髮微亂，眼神還帶著剛醒的餘溫，鎖骨與肩頸上隱約留著昨晚的痕跡。她盯著自己看了兩秒，然後抬手，撥開臉側的髮絲。
+
+把那個剛剛差點失去節奏的自己，收回她熟悉的位置。
+
+✦
+阿格妮絲回到公寓時，時間已經將近中午。走廊的光線明亮而直接，從長窗灑進來，將牆面與地板照得乾淨分明，沒有清晨那種柔和的過渡，反而多了一點現實的清醒感。她站在門口，手指扣著鑰匙，動作不急，讓自己從另一個節奏裡慢慢退回來
+
+門被打開，她側身進去順手將門關上。客廳裡大片日光已經佔據了整個空間，窗邊的光線斜落在沙發與矮桌上，把每一樣東西都照得清楚無比
+
+她幾乎是第一眼就看見珞塔。
+
+她還在沙發上，側著身睡著，整個人微微蜷著，像是在半夢半醒之間撐了很久才終於放棄。長髮散在抱枕上，有些凌亂，薄毯滑落到腿邊，根本沒有好好蓋住她。她的呼吸很沉，帶著一種真正疲倦之後才會出現的安穩
+
+矮桌上的筆電還開著。
+
+螢幕亮度已經被系統調低，畫面停在一段尚未完成的文字上，游標在句尾一閃一閃，像還在等她繼續。
+
+那個畫面讓人幾乎可以想像她昨晚的樣子——一邊撐著眼皮打字，一邊不時看向門口，直到身體先於意志投降
+
+阿格妮絲站在原地看了幾秒。
+
+她沒有露出太明顯的情緒，只是靜靜地接受這個畫面。那種被等待過的痕跡並不張揚，卻讓整個空間多了一點重量
+
+她低頭把高跟鞋脫下來，放在門邊，赤腳踩上地板。腳步被她控制得很輕，幾乎沒有聲音。
+她走過去，先看了一眼珞塔的臉，確認她沒有被驚動，才將注意力落到筆電上
+
+她伸手喚醒螢幕，文件畫面重新亮起。沒有自動儲存的提示，她的眉頭幾不可察地皺了一下，指尖在鍵盤上俐落地操作，把檔案存好。完成之後，她才慢慢闔上螢幕，動作輕得幾乎不帶聲音。
+
+筆電收起的那一瞬間，珞塔微微動了一下。她翻過身，手臂往抱枕靠過去，眉心短暫皺起，又很快鬆開，呼吸重新穩定下來，沒有醒。
+
+阿格妮絲停了一下，看著她。然後伸手把滑到一旁的抱枕往她身邊推了一點，讓她的姿勢更舒服。她沒有多做什麼，也沒有刻意留下任何痕跡，只是確保她能繼續安穩地睡下去
+
+她直起身，轉身往自己的房間走去。腳步依舊安靜，像她進門時一樣沒有打擾任何東西
+
+房門被輕輕關上之後，客廳重新回到寧靜，只剩下正午的光線落在沙發上那個還在熟睡的人身上，以及一台剛被好好保存的筆電，安靜地躺在桌面上。
+
+✦
+
+回到房間後，門在身後關上，她站了一下，感受回到自己區域的完全放鬆
+
+她走向衣櫃旁，把昨晚的衣服一件一件脫下來。她的動作恢復成一貫的俐落與有條理
+
+禮服被掛起來，指尖順著布料滑過，確認沒有明顯的皺摺或勾線；內搭與配件分開放置。接著她拿出昨晚穿的那件套裝外套，準備一起分類哪些需要送洗。
+
+她習慣在送洗前先自己檢查一遍，口袋、內襯、扣子，每一個細節都不放過。
+
+當她的手伸進外套口袋時，指尖碰到一個不屬於布料的觸感，她的動作停了一下。
+
+從口袋裡拿出來，是一張對折得很整齊的紙。
+
+那種刻意整理過的折痕，讓它顯得不像隨手塞進去的東西
+
+阿格妮絲低頭看了它一眼，然後慢慢攤開，紙張的質地與印刷讓她很快認出來——是昨晚那間飯店的便箋
+
+上面沒有多餘的字句，只有一串手寫的號碼，筆跡乾淨，沒有猶豫
+
+她沒有立刻有反應，看著那串數字，腦子幾乎不需要思考，就已經給出答案——
+
+那是吉姆的電話。
+
+這個推測來得太自然，甚至連畫面也一起浮上來
+
+她想像得到。
+
+他大概是在她洗澡的時候，已經整理好自己，準備離開；在那之前，隨手拿了房內的便箋，站在桌邊寫下這串號碼。沒有多寫一句話，也沒有留下名字，像是刻意維持某種距離，又或者只是覺得不需要多說。
+
+然後，在她毫無察覺的狀態下，把紙條放進她外套的口袋。
+
+那種不打擾、不留下痕跡的方式，反而更讓人難以忽視。
+
+阿格妮絲的指尖微微收緊，心裡有一瞬間的躁動。
+
+不是衝動，而是一種被勾起來的感覺——關於昨晚、關於那個人、關於那種沒有被定義卻真實發生過的親密。
+
+她很清楚那代表什麼，也很清楚那會把她帶到哪裡。
+
+這個念頭剛浮上來，她就把它壓了下去。
+
+她站在原地，讓自己的呼吸重新穩住，視線從那串數字上移開。
+
+他確實很好看。
+
+氣質乾淨，身材線條俐落，連在那樣的情況下都還保有分寸感，甚至連昨晚那讓人魂牽夢縈的親密——
+
+她不需要細想也知道那並不是隨便的，但這些，都不代表她現在需要什麼。
+
+她才剛站上新的位置。
+
+接下來的時間會被工作完全填滿，她不會允許自己在這種時候分心，至少現在不會。
+
+阿格妮絲把紙重新對折，動作和剛剛一樣整齊，甚至比原本更準確。
+
+她走到梳妝台前，打開首飾盒，指尖在幾個夾層間停了一下，最後將那張紙條放進其中一個較深的夾層裡，像暫時不處理的某個選項。
+
+她關上盒子。
+
+昨晚的一切，在她腦中停留了一瞬，畫面、溫度、聲音，然後慢慢淡下去。
+
+那是一個美好的夜晚，這樣，就夠了。
+  ✦
+  珞塔醒來的時候，陽光已經從窗邊移到客廳中央
+
+光線變得溫暖而鬆散，整個空間帶著一種過了中午的慵懶感。她縮在沙發上動了一下，眼睛還沒完全睜開，手先去摸旁邊的手機。
+
+螢幕亮起，她瞇著眼看了一下時間，愣了兩秒。
+
+「……這麼晚？」
+
+她低聲嘀咕了一句，聲音還帶著剛睡醒的沙啞，腦袋慢慢清醒之後，她才意識到——阿格妮絲還沒回來
+
+這個念頭讓她坐起來一點，頭髮亂亂地垂在肩上。她沒有多想，直接點開通訊錄，撥了電話
+
+電話才響一聲——
+
+鈴聲卻從公寓裡傳了出來
+
+她愣住。
+
+聲音不是從外面，而是從走廊另一側的房間裡傳來。下一秒，電話被接起。
+
+「喂？」
+
+阿格妮絲的聲音，隔著一扇門傳出來，帶著一點壓低的笑意
+
+珞塔整個人愣了一下，然後忍不住笑出來，「妳在家？」
+
+「嗯。」裡面的人回得很輕，「剛回來沒多久。」
+
+「我還以為妳昨晚直接消失了。」
+
+「差不多吧。」
+
+兩人隔著門講話，語氣很自然，像這種對話發生過很多次。
+
+「妳睡到現在？」阿格妮絲問
+
+「妳也知道我昨天在幹嘛。」珞塔拉了一下毯子，重新靠回沙發，「差點死在稿子上。」
+
+門那頭輕輕笑了一聲。
+
+「等我一下。」電話掛斷
+
+幾秒後，房門被打開。
+
+阿格妮絲走出來時，已經換好衣服，整個人乾乾淨淨，像什麼都沒發生過一樣。她走過來，坐到沙發另一側，自然地把距離留在一個剛好的位置
+
+珞塔側著身靠著扶手，看著她，眼神還帶著剛睡醒的鬆散。
+
+「妳什麼時候回來的？」
+
+阿格妮絲抬手把髮絲往後撥了一下，語氣很平穩，「早上。」
+
+她停了一下，像是在選詞，「昨晚喝多了，就直接訂了一間房睡。」
+
+這句話說得很自然，也完全沒有錯
+
+珞塔點了點頭，像是接受了這個答案
+
+但她的視線沒有離開。
+
+她的目光慢慢落在阿格妮絲的鎖骨，然後往上
+
+頸側。
+
+那裡有些細微的痕跡，在光線下並不明顯，但只要注意，就看得出來
+
+她的眼睛微微瞇起，嘴角帶起一點笑。
+
+沒有說破，也沒有追問，只是慢慢靠回沙發，語氣輕得像隨口一提，「嗯……看起來，睡得還不錯。」
+
+阿格妮絲沒有回應這句話，但她大概知道那句話的意思。
+
+她偷偷瞄了珞塔一眼，然後伸手拿起桌上的水，喝了一口。
+
+兩人之間安靜了一秒，沒有尷尬。
+
+反而更像一種默契——
+
+阿格妮絲把杯子放回桌上，指尖在玻璃邊緣停了一瞬。她側過頭看向珞塔，語氣重新變回平常那種很日常的平穩。
+
+「所以，晚餐要吃什麼？」
+
+問題落得很自然，像是把整個上午的所有事情都輕輕收進去，然後往下一個時間點推進。
+
+珞塔還維持著那種半躺的姿勢，頭靠在沙發扶手上，眼神慢慢往天花板飄了一下，是真的在思考。
+
+「嗯……」
+
+她抬起手，像是在空中點數一樣，慢慢算著
+
+「前幾天——義大利麵。」
+
+她彎了一下手指。
+
+「壽司。」
+
+再一根。
+
+「炒麵。」
+
+她停了一下，皺了皺鼻子，像是對這個組合有點無聊。
+
+然後轉過頭看向阿格妮絲，眼睛亮了一點。
+
+「不然今天吃墨西哥捲餅？」
+
+阿格妮絲幾乎沒有猶豫「好。」
+
+她拿起手機，手指已經開始滑動外送頁面，「那我訂。」
+
+珞塔看著她這麼俐落的反應，安心的笑了一下，然後她整個人又往沙發裡陷了一點
+  
+  
+  
+
+  
+  
+</script>
+
+      <!-- =========================
+           小說正文結束
+      ========================= -->
+
+      <div class="chapter-ending">
+        END OF CHAPTER 3
+      </div>
+
+    </article>
+
+    <!-- 上一章與下一章 -->
+
+    <nav class="chapter-bottom-navigation">
+
+      <a href="omn-02.html">
+        ← PREVIOUS · CHAPTER 2
+      </a>
+
+      <a href="omn-04.html">
+        NEXT · CHAPTER 4 →
+      </a>
+
+    </nav>
+
+    <!-- 留言區 -->
+
+    <section class="chapter-comments">
+
+      <h2>Readers' Notes</h2>
+
+      <p class="chapter-comments-description">
+        Leave your thoughts within the archive.
+      </p>
+
+      <iframe
+        src="https://script.google.com/macros/s/AKfycbzBm39IqxbCQGk3Th2T6lR0eBxl9tFafBmEsKtnKP5paCqUdiP7wb1mpLK53hRLxWLw/exec?chapter=omn-03"
+        title="OMN Chapter 3 Comments"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- =========================
+     原稿呈現
+     自動保留文字排版
+     自動置中星星符號
+========================= -->
+
+<script>
+
+const original = document
+  .getElementById("chapter-original")
+  .textContent
+  .replace(/^\n/, "")
+  .replace(/\n$/, "");
+
+const content = document
+  .getElementById("chapter-content");
+
+const sections = original.split(/^(?:[ \t]*✦[ \t]*|\(加一個符號）)$/m);
+
+sections.forEach((section, index) => {
+
+  if (index > 0) {
+
+    const separator = document.createElement("span");
+
+    separator.className = "scene-break";
+    separator.textContent = "✦";
+
+    content.appendChild(separator);
+
+  }
+
+  content.appendChild(
+    document.createTextNode(section)
+  );
+
+});
+
+</script>
+
+</body>
+</html>
