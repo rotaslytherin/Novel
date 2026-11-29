@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<title>Chapter 5 — Roommate | OMN | RotaRS</title>
+
+<link rel="stylesheet" href="../../../style.css?v=5">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #211811;
+  color: #e9ddcc;
+  font-family: "Noto Serif TC", serif;
+}
+
+.chapter-main {
+  min-width: 0;
+  padding-top: calc(var(--header-height, 100px) + 40px);
+  padding-bottom: 90px;
+}
+
+/* =========================
+   上方章節導覽
+========================= */
+
+.chapter-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.chapter-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+.chapter-navigation a:hover {
+  color: #fff2df;
+}
+
+.chapter-navigation a:focus-visible {
+  outline: 2px solid #c9b69b;
+  outline-offset: 5px;
+}
+
+/* =========================
+   羊皮紙閱讀區
+========================= */
+
+.chapter-paper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 65px 65px 75px;
+
+  background-color: #c7b49a;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(246,231,208,.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #d3c1a8 0%,
+      #c7b49a 52%,
+      #b8a187 100%
+    );
+
+  border: 1px solid #8c745d;
+
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 35px rgba(84,59,39,.06);
+}
+
+.chapter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(91,65,45,.35);
+  pointer-events: none;
+}
+
+/* =========================
+   章節標題
+========================= */
+
+.chapter-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.chapter-series {
+  margin: 0 0 24px;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.chapter-number {
+  margin: 0 0 12px;
+  color: #725844;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-title {
+  margin: 0;
+  color: #35251c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.chapter-heading-rule {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: rgba(91,65,45,.5);
+}
+
+/* =========================
+   章節標題圖
+========================= */
+
+.chapter-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 55px;
+}
+
+.chapter-image[hidden] {
+  display: none;
+}
+
+.chapter-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* =========================
+   正文
+   保留原稿換行、空格及空行
+========================= */
+
+.chapter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  color: #382a21;
+  font-family: "Noto Serif TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.25;
+  letter-spacing: .5px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   星星場景分隔符號
+========================= */
+
+.scene-break {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   章節結尾
+========================= */
+
+.chapter-ending {
+  margin: 65px auto 0;
+  text-align: center;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   下方章節導覽
+========================= */
+
+.chapter-bottom-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.chapter-bottom-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.chapter-bottom-navigation a:hover {
+  color: #fff2df;
+}
+
+/* =========================
+   留言區
+========================= */
+
+.chapter-comments {
+  margin-top: 55px;
+  padding: 35px 25px;
+  border: 1px solid rgba(201,182,155,.35);
+  background: rgba(0,0,0,.12);
+}
+
+.chapter-comments h2 {
+  margin: 0 0 12px;
+  color: #e9ddcc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.chapter-comments-description {
+  margin: 0 0 25px;
+  color: #c9b69b;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.chapter-comments iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+  background: transparent;
+}
+
+/* =========================
+   iPad
+========================= */
+
+@media (min-width:701px) and (max-width:1100px) {
+
+  .chapter-paper {
+    padding: 55px 40px 65px;
+  }
+
+  .chapter-content {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+}
+
+/* =========================
+   手機
+========================= */
+
+@media (max-width:700px) {
+
+  .chapter-main {
+    padding-top: calc(var(--header-height,100px) + 25px);
+    padding-bottom: 110px;
+  }
+
+  .chapter-navigation a {
+    font-size: 13px;
+  }
+
+  .chapter-paper {
+    padding: 45px 23px 55px;
+  }
+
+  .chapter-paper::before {
+    inset: 8px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 45px;
+  }
+
+  .chapter-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-number {
+    font-size: 16px;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .chapter-image {
+    margin-bottom: 35px;
+  }
+
+  .chapter-content {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+  }
+
+  .scene-break {
+    margin: 35px auto;
+  }
+
+  .chapter-comments {
+    padding: 25px 12px;
+  }
+
+  .chapter-comments iframe {
+    min-height: 650px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body class="characters-page">
+
+<div class="site">
+
+  <!-- 網站標頭 -->
+
+  <header class="site-header">
+
+    <a href="../../../home.html" class="brand">
+
+      <img
+        src="../../../images/IMG_1497.png"
+        alt="RotaRS Logo"
+        class="brand-logo"
+      >
+
+      <div class="brand-text">
+        <span class="brand-name">RotaRS</span>
+        <span class="brand-subtitle">THE LITERARY ARCHIVE</span>
+      </div>
+
+    </a>
+
+  </header>
+
+  <!-- 側邊導覽 -->
+
+  <aside class="sidebar">
+
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+
+      <a href="../../../home.html" class="nav-link">
+        HOME
+      </a>
+
+      <a href="../../../library.html" class="nav-link">
+        LIBRARY
+      </a>
+
+      <a href="../../../characters.html" class="nav-link">
+        CHARACTERS
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">ROTA SILVER</div>
+
+  </aside>
+
+  <!-- 主要閱讀區 -->
+
+  <main class="main-content chapter-main">
+
+    <nav class="chapter-navigation">
+
+      <a href="../novel-omn.html">
+        ← BACK TO OMN
+      </a>
+
+      <a href="omn-04.html">
+        PREVIOUS · CHAPTER 4
+      </a>
+
+    </nav>
+
+    <article class="chapter-paper">
+
+      <header class="chapter-heading">
+
+        <p class="chapter-series">OMN</p>
+
+        <p class="chapter-number">CHAPTER 5</p>
+
+        <h1 class="chapter-title">Roommate</h1>
+
+        <div
+          class="chapter-heading-rule"
+          aria-hidden="true"
+        ></div>
+
+      </header>
+
+      <!-- =========================
+           標題圖網址放置區
+      ========================= -->
+
+      <div class="chapter-image" id="chapter-image" hidden>
+
+        <img
+          id="chapter-cover"
+          data-src="【在這裡貼上標題圖網址】"
+          alt="Roommate"
+        >
+
+      </div>
+
+      <!-- =========================
+           小說正文開始
+      ========================= -->
+
+      <div class="chapter-content" id="chapter-content"></div>
+
+<script type="text/plain" id="chapter-original">
+夜晚的紐約比白天更有層次
+
+從餐廳離開後，他們在門口稍微站了一下，聊了幾句接下來的安排。菲爾和蒂莉安要一起回去，阿格妮絲則叫了車。短暫的告別沒有拖長
+
+「到家記得說一聲。」
+
+阿格妮絲上車前珞塔對她說
+
+「嗯。」她點頭
+
+車門關上，街道的聲音重新湧回來，珞塔站在原地看了一下，然後轉身往自己新家的方向走去
+
+夜風有點涼，但不冷，剛好讓人清醒。她的步伐不快，像是在讓整天的節奏慢慢沉下來。搬家、整理、晚餐，還有那些對話，一層一層在腦中淡開
+
+回到大樓時，門廳的燈光柔和而安靜。她刷卡進去，電梯往上升的過程裡，鏡面映出她一個人的身影。和白天不同，現在的她顯得更安靜一點，也更清楚這個空間即將真正成為「她的生活」
+
+門打開，屋內是全然的靜，她走進去，把包放下，沒有立刻開燈，讓窗外的夜色先填進來。落地窗外的城市亮著，遠遠近近的燈光像一層流動的背景，讓整個客廳顯得有點不真實。
+
+行李還在，但已經不像白天那樣混亂。家具的位置確定了，牆上的東西也掛好了，整個空間開始有「生活」的輪廓。
+
+她想起房仲的訊息
+
+今晚，那個人就會來。
+
+她沒有開口說出來，但這件事一直在腦中輕輕浮著
+
+她下意識地開始想像這位新室友，可能是公職人員，生活規律、話不多；又或者是藝術相關的工作者，有點隨性，但不會太難相處。能夠負擔這種地段的房租，至少都有一定的條件與背景
+
+她自己也是，身為專欄撰稿人，收入不算固定，但足夠支撐她選擇這樣的空間。
+
+她走到房間，把換洗衣物拿出來，然後順手提起一籃盥洗用品，都是她習慣用的品牌。走進浴室，燈亮起來，鏡面反射出乾淨的空間，還帶著一點新住進來的空白感
+
+水聲很快充滿整個空間。
+
+溫熱的水流沖下來，她閉了一下眼，讓身體慢慢放鬆。整天累積的疲勞在這一刻才真正被釋放出來
+
+她一邊洗，一邊又忍不住去想那個還沒出現的人，她的目光落在洗手台旁那排剛放好的瓶瓶罐罐。
+
+沐浴乳、洗髮精、護髮，她停了一秒。
+
+對方會介意嗎？
+
+會不會覺得這樣佔空間？
+
+還是——會不會其實也喜歡這種味道？
+
+這種細節，在阿格妮絲家從來不需要思考。她們的東西自然地混在一起，用習慣了，就變成一種默契。
+
+洗完澡之後，整個人終於慢慢沉下來
+
+珞塔用毛巾把頭髮擦到半乾，隨手披上一件輕薄的居家外套，走進廚房。新家的廚房還帶著一點陌生的乾淨，她的動作比平常慢了一點，但沒有遲疑
+
+她把咖啡壺拿出來，水燒起來的聲音在安靜的空間裡顯得特別清晰
+
+她很自然地開始準備，像這件事本來就屬於她的日常。咖啡粉倒進濾杯，水溫剛好，手腕穩定地控制著水流，讓香氣慢慢散開。
+
+那股味道填滿廚房。
+
+她替自己倒了一杯，端到客廳，坐在沙發上，夜景還在窗外亮著。
+
+她低頭啜了一口，苦味先出來，然後是尾韻慢慢回甘，她的思緒又不自覺地回到那件事上
+
+新室友。
+
+她看了一眼時間，差不多了。
+
+她的手指在杯緣停了一下，忽然想——要不要準備點什麼？
+
+她皺了一下眉，開始在腦中快速列選項
+
+薯片？
+
+她馬上否決，對方如果在飲食控制，會不會覺得很尷尬。
+
+水果？
+
+她想了一下，切一盤水果放在桌上，好像又太刻意，甚至有點像在招待客人，而不是室友。
+
+那——請她喝一杯酒？
+
+她停住。「……我在想什麼。」
+
+這種念頭太過頭了
+
+她又喝了一口咖啡，視線落在窗外，卻沒有真的停止思考，她的手指輕輕敲了一下杯子
+
+然後忽然有一個答案冒出來
+
+咖啡。
+
+她低頭看著手中的杯子，就她現在在喝的這一杯。簡單，不刻意，也剛好是她自己的習慣
+
+如果對方願意，就一起喝，如果不想，也完全沒有壓力
+
+「好，就這個。」
+
+她把這個決定放下來，整個人也跟著鬆了一點
+  ✦
+ 夜晚大概十點多，地下停車場的燈光冷白而規律
+
+引擎聲熄掉之後，空間瞬間變得很安靜。
+
+他坐在車內停了一秒，手還握在方向盤上，視線往前落在一排整齊的停車格。這裡不像鬧區那樣擁擠，動線乾淨，車位之間的距離也留得剛好
+
+他把車門推開。空氣帶著一點水泥與金屬的味道，沒有太多雜音
+
+後車廂打開，行李不多。
+
+兩個大型行李箱、一個簡單的收納袋，還有一把裝在硬殼裡的吉他。他把箱子拉出來，另一手順勢提起那把吉他，動作沒有拖泥帶水
+
+關上車門時聲音很輕。
+
+他沒有多看一眼，直接往電梯方向走去。
+
+電梯門打開，裡面沒人。鏡面反射出他一個人的身影，他站在裡面，沒有多餘動作，視線停在跳動的樓層數字上。
+
+門再打開時，走廊鋪著地毯，燈光柔和，聲音幾乎被完全吸收。這種安靜對他來說剛好，不會讓人不適，也不會顯得空。
+
+他拉著行李往前走，步伐不快
+
+沿路的門牌號碼一個一個經過，他的視線沒有停太久，像是在很快地對照記憶裡的數字。
+
+這個地方，比他預期的還要乾淨一點。
+
+走到門前時，他停了一下，手裡的鑰匙在燈光下反著一點冷光。
+
+他把感應磁扣貼上去，輕微的一聲「嗶」，門鎖解開。
+
+接著是鑰匙轉動的聲音，門被推開。
+
+下一秒——
+
+空氣裡傳來一股溫熱的香氣，咖啡。
+
+不是濃烈的那種，而是剛沖好不久，還帶著水氣的味道
+
+他站在門口，動作沒有立刻往前。那股氣味，比這個空間本身更早一步，讓他對這裡產生了某種具體的感覺。
+
+  
+..............
+
+  
+客廳的燈沒有全開，只留了一盞落地燈
+
+光線柔和地落在沙發那一側，窗外的夜景鋪在後方，整個空間帶著一種剛安頓下來的安靜
+
+珞塔盤腿坐在沙發上，筆電放在腿上，螢幕的光映在她臉上。她一邊慢慢敲著鍵盤，一邊不時停下來啜一口旁邊的咖啡
+
+她其實有在等，但又不太想表現得像在等。
+
+門鎖的聲音出現的時候，她還是第一時間抬起頭
+
+「……來了。」她心裡閃過這個念頭
+
+下一秒，門被推開。她的視線自然地落過去，然後停住。
+
+門口站著的人，拖著一個行李箱，肩上背著一把吉他。
+
+不是她剛剛腦中預設的任何一種樣子
+
+他也在那一瞬間停住
+
+兩個人幾乎同時愣在原地
+
+他看見客廳裡有人，而且是個女人
+
+珞塔的瞳孔微微放大。下一秒，她腦中閃過一個更直接的現實——
+
+她現在的樣子。
+
+寬鬆的睡衣，頭髮隨意地綁成一個鬆散的包頭，臉上沒有化妝，整個人完全是剛洗完澡、在自己空間裡放鬆的狀態
+
+她甚至還抱著筆電
+
+她整個人僵了一瞬。然後反應過來的速度快得連自己都沒想清楚。
+
+「——。」
+
+她一句話都沒說，直接把筆電抱進懷裡，整個人從沙發上滑下來，幾乎是用逃的方式往房間衝。
+
+房門被推開，下一秒就關上，整個動作一氣呵成，客廳重新安靜下來。
+
+門口的男人站在原地，還維持著剛進門的姿勢，他看著那扇剛關上的門，停了一秒。然後才慢慢呼出一口氣，拖著行李走進來另一側
+
+那一側的房門沒有開燈，空間看起來還是全新的狀態，他推開門，裡面是空的
+
+很顯然，那就是他的房間。 
+  ✦
+  房門關上的那一刻，世界好像突然變得很小
+
+珞塔背靠著門站了一會才慢慢轉身走回床邊，整個人直接坐下來。她還抱著筆電，卻完全沒有在看螢幕，腦袋像被什麼撞過一樣，一片混亂
+
+剛剛那個畫面在她腦中不斷重播
+
+行李箱。
+
+吉他。
+
+還有——
+
+一個男的。
+
+「……怎麼會。」
+
+她低聲說了一句，聲音幾乎只有自己聽得到。她皺起眉，開始回想整件事情從哪裡出錯。
+
+房仲有說過嗎？
+
+她有沒有問過？
+
+她當初在申請的時候……是不是有選項？
+
+她的思緒突然停住。
+
+她記得。
+
+有一欄。
+
+「是否指定室友性別」。
+
+她當時有看到。
+
+她應該……有勾吧？
+
+有吧？
+
+她整個人坐直了一點，立刻把筆電打開。螢幕亮起來，她的手指在觸控板上移動，動作有點急，連滑錯幾次頁面
+
+她找到當初的申請紀錄。
+
+點進去。
+
+附件打開。
+
+她的視線快速掃過一行一行欄位，然後停住。
+
+那一欄，是空的。沒有勾，沒有任何選擇
+
+她整個人愣住，腦袋「嗡」的一聲
+
+她盯著那個空白欄位看了兩秒，然後慢慢往後倒在床上
+
+筆電還開著，壓在她腹上。她沒有發出聲音，但手卻忍不住在空氣中揮了一下，像是在對著某個不存在的東西抗議。
+
+「……我到底在幹嘛。」
+
+她閉上眼，整個人陷進床裡
+
+當初看到這間公寓釋出的那一刻，她幾乎是立刻點進去，條件、價格、地點全部都對，她只記得自己一邊看一邊在心裡算著存款，一邊怕晚一秒就被別人搶走。
+
+她太急了。急到連這種基本的設定都忘了確認。
+
+她又翻了個身，把臉埋進枕頭裡。悶了一秒。然後才慢慢抬起頭
+
+她坐起來，看向房門的方向，門外很安靜，沒有聲音
+
+那個人……就在外面。
+
+她腦中又浮現剛剛那一幕，他站在門口的樣子，她又立刻把那個畫面壓掉。
+
+「冷靜。」
+
+她低聲對自己說，只是語氣沒有真的很冷靜。
+
+..................
+
+珞塔坐在床上，她吸了一口氣然後慢慢吐出來
+
+那種剛剛混亂的情緒還在，但已經開始被她一點一點收回去。她很清楚自己現在不能繼續陷在那個狀態裡——事情已經發生了，外面還有一個人，而且是之後要一起生活的人。
+
+她剛剛那個反應……
+
+確實有點失禮。
+
+她閉了閉眼，讓自己再冷靜一點「……好。」
+
+她站起來，走到衣櫃旁，從裡面拿出一件睡袍披上。布料落在身上，讓整個人稍微多了一點整理過的感覺
+
+接著她走到鏡子前停了一下
+
+鏡子裡的自己，還是剛洗完澡的樣子。頭髮隨意地綁著，但沒有亂，臉上沒有化妝，膚況卻乾淨而明亮，眼神因為剛剛的混亂多了一點還沒完全散掉的緊張
+
+她看了一會。伸手把幾縷掉下來的頭髮往後整理了一下，讓整體看起來更清爽一點
+
+不需要太刻意，但也不能太隨便
+
+她的視線在鏡子裡停了一秒，然後微微調整表情，那種她平常在外面用的狀態，很自然地浮上來。
+
+放鬆。
+
+得體。
+
+不刻意，但也不會讓人誤解
+
+「可以。」她低聲說了一句
+
+她轉身走到門前，將門輕輕打開，客廳的光還在。
+
+空氣裡那股淡淡的咖啡香，也還在。
+
+客廳安靜得像剛剛那一切只是錯覺
+
+燈光還停在原本的位置，咖啡的香氣還在空氣裡緩慢地散著，沙發、桌面、窗外的夜景，全都沒有任何變化
+
+好像根本沒有人進來過
+
+珞塔站在原地停了一下，才慢慢往裡走
+
+她的腳步很輕，下意識地放慢，像是不想打破這份安靜。視線很自然地往另一側移去——
+
+那扇房門底下，透出一點光。很微弱，但很明確。
+
+他在裡面。
+
+她走過去停在門前，距離很近，近到她能清楚聽見裡面傳來一點細碎的聲響，像是行李被放下的聲音
+
+她在門前站著不動，腦袋開始運轉
+
+要怎麼開口？
+
+「嗨，我是你的室友？」
+
+太直接。
+
+「不好意思剛剛那個——」
+
+太尷尬。
+
+她抿了一下唇，手慢慢抬起準備敲門，在手要落下的那一瞬間，又停住
+
+收回來。
+
+不對，好像還可以再好一點
+
+她又想了一句。
+
+又抬手。
+
+又停住。
+
+整個人像卡在某種無聲的排練裡，一次又一次在門前重來。
+
+就在她第三次準備敲門的瞬間——
+
+門，從裡面被打開
+
+她整個人一愣，手還停在半空，時間像被拉長了一拍。
+
+門後的男人也停住，他顯然沒有預期門外會有人，眉眼間閃過一瞬很輕的訝異
+
+兩個人就這樣對上視線，距離很近。
+
+珞塔這才真正看清他的樣子
+
+他穿著簡單的深色帽T，剛進門的狀態還沒有完全整理好。五官柔和卻不模糊，帶著一種不急不躁的沉靜感。鼻樑線條乾淨，嘴角自然地收著，沒有刻意表情
+
+不是那種張揚的好看，而是越看越讓人停住的那種
+
+他微微歪了一下頭，發出一聲很低的疑問
+
+「嗯？」聲音不大，但很清晰。
+
+那一聲像是把珞塔整個人從剛剛的停滯中拉回來
+
+她這才意識到自己現在的樣子——
+
+手還停在半空，眼睛睜得有點大。整個人像被當場抓包一樣
+
+「啊——」她立刻把手收回來，站直了一點，語氣有一瞬間的亂，「我、我只是……」
+
+她深吸了一口氣，讓自己穩住
+
+「我是來打招呼的。」這句話終於順利說出口。
+
+聲音還帶著一點剛剛慌亂的餘溫，但已經回到她原本該有的節奏。
+
+「喔。」
+
+他的聲音低沉，帶著一點自然的沙啞，像剛開口時還沒完全醒的狀態。
+
+兩個人就這樣停住了，沒有誰再說話。
+
+空氣一下子變得很安靜，甚至安靜到讓人有點不自在。珞塔站在原地，忽然清楚地意識到——她剛剛的反應，加上現在這個場面，真的很尷尬
+
+她抿了一下唇，幾乎是下意識地開口
+
+「你……要喝咖啡嗎？」
+
+話一出口，她自己都覺得太突然。沒有前後，沒有鋪陳，就這樣直接丟出來。
+
+男人的表情出現一瞬間很輕的停頓，像是沒預料到這個問題，但他沒有露出困惑或拒絕，只是看了她一眼，然後點了點頭。
+
+「好。」還是那種低低的聲音，不拖泥帶水，也沒有多問什麼。
+
+珞塔心裡那口氣終於放下來，她幾乎是立刻接上，「那你等我一下。」
+
+說完就轉身往廚房走去，動作比她原本想要的自然還要快了一點。她自己也知道自己有點慌，但至少現在有一件事可以做，不用再站在那裡乾著急
+
+男人沒有跟上去，他就站在門口的位置，看著她的背影消失在廚房裡。
+
+她走路的節奏還沒完全穩住，明明想裝得從容，卻還是會在轉身或步伐裡露出一點點急。整個人帶著一種剛剛才把自己整理好的狀態，但還沒完全適應。
+
+他看著那個背影停了一下，嘴角很輕地動了一下。
+
+不是刻意的笑，只是一種很淡的反應。像是覺得這個場面有點意外，也有點有趣。
+
+又或者——
+
+覺得她這樣，有點可愛。  
+✦
+  珞塔一走進廚房，整個人很自然地回到熟悉的節奏裡。她把濾杯和手沖壺拿出來，動作不急不徐，像是身體早就記住了這些步驟。水壺重新加水放上去加熱，她趁著等待的時間把咖啡粉整理好，確認粗細與份量，手指輕輕撥平表面。
+
+她其實上過幾堂手沖課，從水溫控制到注水方式，她都有認真學過。雖然沒有特別去考證照，但她對自己的手沖是有信心的。那段時間和阿格妮絲一起住，深夜加班時，她沖的咖啡幾乎成了一種固定的節奏，讓人撐過那些冗長的夜晚。
+
+水溫到了，她開始注水。細緻的水流落在咖啡粉上，慢慢膨脹出香氣，整個廚房很快被一股乾淨而溫暖的氣味填滿。她的表情很專注，注意力完全放在手上的節奏與變化上，甚至沒有意識到自己身上只披著一件簡單的睡袍。
+
+客廳那一側，男人剛好拖著行李經過。他沒有刻意停下來，只是在走動的過程中，視線自然地往廚房看了一眼。她站在流理台前的樣子，和剛剛門口那個有點慌亂的她完全不同，整個人沉靜下來，動作穩定又專心。他多看了兩眼，沒有出聲，也沒有打擾，只是帶著那一點觀察繼續把行李往另一側移。
+
+珞塔把最後一道水注完，稍微等了一下，將咖啡倒進杯子裡，又拿出另一個杯子替自己也倒了一點。她端著咖啡走出廚房，剛好看見他在客廳一側整理行李。
+
+她走過去，把其中一杯遞給他，「給你。」
+
+語氣已經比剛剛穩定許多。
+
+他接過杯子，指尖碰到溫度時停了一下，低頭聞了聞那股香氣，然後輕輕啜了一口。沒有誇張的反應，但整個人明顯放鬆了一點。
+
+珞塔站在那裡，看了他一眼，先開口自我介紹，「我是珞塔。」她頓了一下，又補了一句，「我其實沒有想到新室友會是男生。」
+
+她說得很直接，也沒有打算修飾。
+
+男人抿了抿唇，像是在讓咖啡的味道停留一下，然後才開口
+
+「修格斯。」
+
+他又喝了一口咖啡，才接著說，「我一開始也以為是別的情況，像是……室友帶來的人。」
+
+珞塔愣了一下，隨即露出有點尷尬的笑，「沒有，就只有我。」
+
+空氣短暫安靜下來。
+
+修格斯沒有讓那個停頓延長，他很自然地開口，「我這邊是助理幫我處理的，我只給了幾個地段，其他沒有特別看就簽了。」他看了一眼這個空間，「這裡還不錯，離我工作室很近。」
+
+珞塔點了點頭，卻一時不知道該怎麼接話。她腦中其實浮出很多現實的問題，但全部卡在喉嚨，變成一種還沒整理好的不確定。
+
+修格斯看了她一眼，像是察覺到她的遲疑，語氣依然平穩，「不過我大多時間會在工作室忙，不一定常在這裡。」
+
+這句話說得很隨意，卻剛好落在她心裡那些還沒說出口的顧慮上
+
+珞塔有點意外地看了他一眼，反而變得有些不好意思，「喔……好。」
+
+她原本準備好的那些小心翼翼，在那一刻顯得有點多餘
+
+修格斯視線往旁邊掃了一下，落在那間還沒使用的書房，「那個空間妳有打算用嗎？」
+
+珞塔順著他的視線看過去，「還沒有想到，如果你有需要，可以用。」
+
+她回答得很乾脆。
+
+修格斯點了點頭，沒有再多說什麼。
+
+兩個人之間重新安靜下來，但這次不再那麼僵硬。
+
+珞塔看了他一眼，輕聲說了一句，「那你繼續忙！不打擾你，晚安！」
+
+她沒有再停留，轉身走回自己的房間。門關上之後，客廳重新安靜下來，只剩下淡淡的咖啡香氣還留在空氣裡。
+
+  ...................
+
+珞塔回到房間後，門一關上，整個人就直接倒在床上
+
+她沒有開燈，只讓窗外的光透進來，天花板被夜色映得很淡。她盯著那一片空白看了一會，腦袋才慢慢開始回放剛剛的畫面
+
+她翻了個身，又躺回來
+
+「應該……還可以吧。」她小聲地對自己說。
+
+至少沒有再像一開始那樣逃走，還有正常講話、有自我介紹，甚至還端了一杯咖啡過去。整體來說……應該不至於太失禮。
+
+她自己點了一下頭，像是在給自己一個勉強及格的評價，但這個念頭只維持了幾秒。
+
+下一秒，她的思緒直接跳到另一件事。
+
+明天。
+
+公司。
+
+她幾乎可以想像那個畫面。
+
+蒂利安一定會第一個衝過來問她新家怎麼樣，然後在她講出「室友是男人」的那一刻，表情直接變掉，接著開始一連串過度關心的提問
+
+而阿格妮絲……
+
+她甚至不用想。
+
+那個眼神。
+
+那種不需要多說什麼，就已經把「妳怎麼會犯這種錯」寫在臉上的表情
+
+珞塔抬手摀住臉
+
+「……完了。」她悶悶地說了一句，她根本不知道自己該怎麼解釋
+
+說她忘了勾選性別選項嗎？還是說她當時太興奮，腦袋直接短路？
+
+無論哪一個聽起來都很荒謬。
+
+她長長地嘆了一口氣，整個人往床裡陷得更深一點。
+
+「我明明……平常很精明的。」
+
+她低聲說著，語氣帶著一點無奈。
+
+她處理工作、處理人際、甚至連生活細節都可以掌握得很好，可偏偏就是會在這種地方出錯，而且還是這種一出錯就無法挽回的類型
+
+她自己都覺得離譜。
+
+她側過頭，看著房門的方向，外面很安靜，那個人就在那個空間裡。這個念頭讓她又忍不住皺了一下眉，卻沒有剛剛那麼慌，只是還沒完全習慣。
+
+她又嘆了一口氣，然後慢慢閉上眼。
+✦
+客廳重新安靜下來之後，修格斯把行李一件一件整理好
+
+動作不急，卻很俐落。需要留下的東西放進櫃子，不需要的暫時靠邊，整個過程沒有多餘停頓。旁邊那杯咖啡被他放在桌上，偶爾拿起來喝一口，溫度剛好，味道也還在
+
+他其實很依賴咖啡。
+
+工作時幾乎離不開，喝過的種類也不少，從連鎖到手沖、從日常到講究，對味道的標準早就變得很明確
+
+所以第一口下去的時候，他就知道這不是隨便沖的。乾淨，沒有多餘的苦澀，尾韻還留著一點剛好的厚度
+
+行李整理得差不多之後，他拿起杯子走到廚房。水龍頭打開，水聲在安靜的空間裡顯得特別清楚。他一邊沖洗杯子，一邊低頭看著水流滑過杯緣。
+
+動作很簡單，思緒卻沒有停。
+
+他想起剛剛門口的畫面。
+
+她抱著筆電逃進房間的樣子。
+
+還有站在他房門外，突然被開門嚇到的僵硬動作。
+
+再到後來，她端著咖啡走出來時，整個人努力讓自己看起來自然，卻又把所有忐忑都寫在臉上的樣子
+
+他停了一下。
+
+水還在流。
+
+那幾個畫面串在一起，沒有特別誇張，卻讓他記憶深刻
+
+他關掉水龍頭，把杯子放在一旁晾著。手指還沾著一點水，他隨意甩了一下，靠在流理台邊。他的嘴角很輕地揚了一下。那種想著想著，忍不住出現的弧度。
+
+他的助理確實弄錯了，而且錯得不太合理
+
+但他站在這裡，看著這個空間，再想起剛剛那個人——
+
+這個錯誤好像也沒有那麼糟。
+
+甚至，不完全是壞事。   
+</script>
+
+      <!-- =========================
+           小說正文結束
+      ========================= -->
+
+      <div class="chapter-ending">
+        END OF CHAPTER 5
+      </div>
+
+    </article>
+
+    <!-- 上一章與下一章 -->
+
+    <nav class="chapter-bottom-navigation">
+
+      <a href="omn-04.html">
+        ← PREVIOUS · CHAPTER 4
+      </a>
+
+      <a href="omn-06.html">
+        NEXT · CHAPTER 6 →
+      </a>
+
+    </nav>
+
+    <!-- 留言區 -->
+
+    <section class="chapter-comments">
+
+      <h2>Readers' Notes</h2>
+
+      <p class="chapter-comments-description">
+        Leave your thoughts within the archive.
+      </p>
+
+      <iframe
+        src="https://script.google.com/macros/s/AKfycbzBm39IqxbCQGk3Th2T6lR0eBxl9tFafBmEsKtnKP5paCqUdiP7wb1mpLK53hRLxWLw/exec?chapter=omn-05"
+        title="OMN Chapter 5 Comments"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- =========================
+     標題圖自動顯示
+========================= -->
+
+<script>
+
+const chapterCover = document.getElementById("chapter-cover");
+const chapterImage = document.getElementById("chapter-image");
+
+const imageUrl = chapterCover.dataset.src.trim();
+
+if (
+  imageUrl &&
+  !imageUrl.startsWith("【")
+) {
+
+  chapterCover.addEventListener("load", () => {
+    chapterImage.hidden = false;
+  });
+
+  chapterCover.addEventListener("error", () => {
+    chapterImage.hidden = true;
+  });
+
+  chapterCover.src = imageUrl;
+
+}
+
+</script>
+
+<!-- =========================
+     原稿呈現
+     自動保留文字排版
+     自動置中星星符號
+========================= -->
+
+<script>
+
+const original = document
+  .getElementById("chapter-original")
+  .textContent
+  .replace(/^\n/, "")
+  .replace(/\n$/, "");
+
+const content = document
+  .getElementById("chapter-content");
+
+const sections = original.split(/^(?:[ \t]*✦[ \t]*|\(加一個符號）)$/m);
+
+sections.forEach((section, index) => {
+
+  if (index > 0) {
+
+    const separator = document.createElement("span");
+
+    separator.className = "scene-break";
+    separator.textContent = "✦";
+
+    content.appendChild(separator);
+
+  }
+
+  content.appendChild(
+    document.createTextNode(section)
+  );
+
+});
+
+</script>
+
+</body>
+</html>
