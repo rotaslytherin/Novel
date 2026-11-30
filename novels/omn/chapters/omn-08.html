@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<title>Chapter 8 — Recognition | OMN | RotaRS</title>
+
+<link rel="stylesheet" href="../../../style.css?v=5">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #211811;
+  color: #e9ddcc;
+  font-family: "Noto Serif TC", serif;
+}
+
+.chapter-main {
+  min-width: 0;
+  padding-top: calc(var(--header-height, 100px) + 40px);
+  padding-bottom: 90px;
+}
+
+/* =========================
+   上方章節導覽
+========================= */
+
+.chapter-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.chapter-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+.chapter-navigation a:hover {
+  color: #fff2df;
+}
+
+.chapter-navigation a:focus-visible {
+  outline: 2px solid #c9b69b;
+  outline-offset: 5px;
+}
+
+/* =========================
+   羊皮紙閱讀區
+========================= */
+
+.chapter-paper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 65px 65px 75px;
+
+  background-color: #c7b49a;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(246,231,208,.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #d3c1a8 0%,
+      #c7b49a 52%,
+      #b8a187 100%
+    );
+
+  border: 1px solid #8c745d;
+
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 35px rgba(84,59,39,.06);
+}
+
+.chapter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(91,65,45,.35);
+  pointer-events: none;
+}
+
+/* =========================
+   章節標題
+========================= */
+
+.chapter-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.chapter-series {
+  margin: 0 0 24px;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.chapter-number {
+  margin: 0 0 12px;
+  color: #725844;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-title {
+  margin: 0;
+  color: #35251c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.chapter-heading-rule {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: rgba(91,65,45,.5);
+}
+
+/* =========================
+   章節標題圖
+========================= */
+
+.chapter-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 55px;
+}
+
+.chapter-image[hidden] {
+  display: none;
+}
+
+.chapter-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* =========================
+   正文
+   保留原稿換行、空格及空行
+========================= */
+
+.chapter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  color: #382a21;
+  font-family: "Noto Serif TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.25;
+  letter-spacing: .5px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   星星場景分隔符號
+========================= */
+
+.scene-break {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   長破折號場景分隔符號
+========================= */
+
+.scene-dash {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  letter-spacing: 3px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   章節結尾
+========================= */
+
+.chapter-ending {
+  margin: 65px auto 0;
+  text-align: center;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   下方章節導覽
+========================= */
+
+.chapter-bottom-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.chapter-bottom-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.chapter-bottom-navigation a:hover {
+  color: #fff2df;
+}
+
+/* =========================
+   留言區
+========================= */
+
+.chapter-comments {
+  margin-top: 55px;
+  padding: 35px 25px;
+  border: 1px solid rgba(201,182,155,.35);
+  background: rgba(0,0,0,.12);
+}
+
+.chapter-comments h2 {
+  margin: 0 0 12px;
+  color: #e9ddcc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.chapter-comments-description {
+  margin: 0 0 25px;
+  color: #c9b69b;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.chapter-comments iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+  background: transparent;
+}
+
+/* =========================
+   iPad
+========================= */
+
+@media (min-width:701px) and (max-width:1100px) {
+
+  .chapter-paper {
+    padding: 55px 40px 65px;
+  }
+
+  .chapter-content {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+}
+
+/* =========================
+   手機
+========================= */
+
+@media (max-width:700px) {
+
+  .chapter-main {
+    padding-top: calc(var(--header-height,100px) + 25px);
+    padding-bottom: 110px;
+  }
+
+  .chapter-navigation a {
+    font-size: 13px;
+  }
+
+  .chapter-paper {
+    padding: 45px 23px 55px;
+  }
+
+  .chapter-paper::before {
+    inset: 8px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 45px;
+  }
+
+  .chapter-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-number {
+    font-size: 16px;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .chapter-image {
+    margin-bottom: 35px;
+  }
+
+  .chapter-content {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+  }
+
+  .scene-break,
+  .scene-dash {
+    margin: 35px auto;
+  }
+
+  .chapter-comments {
+    padding: 25px 12px;
+  }
+
+  .chapter-comments iframe {
+    min-height: 650px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body class="characters-page">
+
+<div class="site">
+
+  <!-- 網站標頭 -->
+
+  <header class="site-header">
+
+    <a href="../../../home.html" class="brand">
+
+      <img
+        src="../../../images/IMG_1497.png"
+        alt="RotaRS Logo"
+        class="brand-logo"
+      >
+
+      <div class="brand-text">
+        <span class="brand-name">RotaRS</span>
+        <span class="brand-subtitle">THE LITERARY ARCHIVE</span>
+      </div>
+
+    </a>
+
+  </header>
+
+  <!-- 側邊導覽 -->
+
+  <aside class="sidebar">
+
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+
+      <a href="../../../home.html" class="nav-link">
+        HOME
+      </a>
+
+      <a href="../../../library.html" class="nav-link">
+        LIBRARY
+      </a>
+
+      <a href="../../../characters.html" class="nav-link">
+        CHARACTERS
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">ROTA SILVER</div>
+
+  </aside>
+
+  <!-- 主要閱讀區 -->
+
+  <main class="main-content chapter-main">
+
+    <nav class="chapter-navigation">
+
+      <a href="../novel-omn.html">
+        ← BACK TO OMN
+      </a>
+
+      <a href="omn-07.html">
+        PREVIOUS · CHAPTER 7
+      </a>
+
+    </nav>
+
+    <article class="chapter-paper">
+
+      <header class="chapter-heading">
+
+        <p class="chapter-series">OMN</p>
+
+        <p class="chapter-number">CHAPTER 8</p>
+
+        <h1 class="chapter-title">Recognition</h1>
+
+        <div
+          class="chapter-heading-rule"
+          aria-hidden="true"
+        ></div>
+
+      </header>
+
+      <!-- =========================
+           標題圖網址放置區
+      ========================= -->
+
+      <div class="chapter-image" id="chapter-image" hidden>
+
+        <img
+          id="chapter-cover"
+          data-src="【在這裡貼上標題圖網址】"
+          alt="Recognition"
+        >
+
+      </div>
+
+      <!-- =========================
+           小說正文開始
+      ========================= -->
+
+      <div class="chapter-content" id="chapter-content"></div>
+
+<script type="text/plain" id="chapter-original">
+關於那場畫展的報導上線之後，成績比所有人預期的都還要好。
+
+文章沒有走過度艱深的藝術評論路線，卻也不是輕飄飄的展覽介紹。珞塔把整場展覽裡那種低聲交談的氛圍、顏色之間的情緒，還有那些藏在人與人距離裡的觀察，全都揉進文字裡
+
+很多人是在讀完之後，才突然想回去重新看一次那位作家的作品
+
+社群上的討論也慢慢被帶起來，有人截圖分享段落，有人留言問作者是誰，甚至連品牌帳號底下都開始出現「這篇寫得很好」的回應
+
+而最重要的是——
+
+主編看見了。
+
+那天下午，珞塔被叫進辦公室時其實還有點緊張。她抱著平板進去，原本已經做好可能會被挑細節的準備，結果主編卻只是翻著文章頁面，抬頭看了她一眼
+
+「這篇很好。」
+
+短短四個字，卻比任何長篇稱讚都更有重量。
+
+主編甚至難得主動和她聊了幾分鐘，討論之後專欄可能可以延伸的方向
+
+那代表她終於不再只是團隊裡「其中一個寫稿的人」。她開始被真正看見。
+
+所以當她從主編辦公室走出來的時候，臉上的笑幾乎藏不住
+
+那不是刻意維持形象的笑，而是整個人都亮起來的感覺。她抱著平板往自己的位置走，步伐比平常輕很多，嘴角一直微微揚著，連眼神都帶著光。
+
+辦公室另一側，阿格妮絲正坐在位置上處理郵件。透明玻璃隔開了空間，也讓她很清楚地看見珞塔經過時那個根本壓不住的笑容。
+
+阿格妮絲的視線還停在螢幕上，但她的嘴角也輕輕動了一下。
+
+她想的沒錯，珞塔確實會好好的發揮這次機會。
+
+那種替朋友感到驕傲的情緒，甚至讓她回信的速度都慢了一點。
+
+另一邊，蒂利安剛好抱著文件從行政區走出來。她遠遠就看見珞塔臉上的表情，幾乎不用問就猜到結果。於是她繞去茶水間，再回來時手裡多了一杯拿鐵。
+
+紙杯上還被畫了一個圓圓的笑臉。
+
+她經過珞塔桌邊時，什麼都沒多說，只是很自然地把咖啡放到她桌上。
+
+珞塔低頭看了一眼，立刻笑出來，她抬起頭，用唇語無聲地說了一句。
+
+——愛妳。
+
+蒂利安也笑了，抱著文件繼續往前走，背影都帶著一點替她高興的輕快。
+
+整個辦公室裡，似乎只有她們幾個知道這件事真正的意義。那不是單純一篇文章成績很好。而是珞塔終於在這個競爭得近乎殘酷的地方，被真正地注意到了。
+
+而就在這樣的氣氛裡，不遠處，有一道視線正停在珞塔身上。
+
+很安靜，卻過於銳利。
+
+........................................
+
+今天天氣有些陰灰，她們三人覺得午餐留在員工餐廳吃
+
+不同部門的人零零散散坐在各處，有人邊吃邊看筆電，有人低聲討論工作，也有人終於放下手機真正休息幾分鐘
+
+珞塔、阿格妮絲和蒂利安坐在靠窗的位置。
+
+桌上擺著三個人風格完全不同的午餐——珞塔點了份輕食與濃湯，蒂利安則是很標準的熱食套餐，阿格妮絲面前依舊是一份看起來健康得過分的優格碗與沙拉
+
+「我跟你們說，今天郵報處窗口又記錯時間。」蒂利安一邊吃一邊皺著臉，「然後還問我是不是我搞錯。」
+
+珞塔立刻露出難以理解的表情，「這種人到底怎麼活到現在的？」
+
+阿格妮絲低頭攪著優格，淡淡補了一句，「因為總有人替他收拾。」
+
+三個人同時笑了，氣氛很輕鬆。
+
+珞塔還在分享剛剛主編叫住她時的表情，蒂利安則一邊誇張模仿主編的語氣，一邊替她高興。她們很少有這種能完全放鬆聊天的午餐時間，所以誰都不急著回去工作。
+
+就在這時，放在桌上的手機突然震動起來。
+
+阿格妮絲下意識瞥了一眼。
+
+正常情況下，她幾乎不會在吃飯時接電話。除了珞塔和蒂利安之外，大部分人的來電她都會直接放著，等之後再處理。
+
+但這次，她的視線停住了，螢幕上的名字讓她的動作慢了一瞬，是吉姆。
+
+她沒有立刻伸手，卻也沒有像平常那樣無視。
+
+原本還在聊天的珞塔很快注意到她那一瞬間細微的停頓。阿格妮絲表面上還維持著平常的神情，但注意力明顯被拉走了一點
+
+「妳要接嗎？」珞塔問。
+
+阿格妮絲這才回神，她伸手把手機拿起來，看著螢幕，她的指尖停在接聽鍵上方一秒。
+
+不知道為什麼，她居然真的有點想接。
+
+但下一秒，她還是輕輕把手機翻過來，蓋回桌上。「晚點再回。」她說。
+
+但珞塔還是看見了她剛剛那一下短暫的猶豫
+
+阿格妮絲重新拿起湯匙，低頭吃了一口優格，像什麼都沒發生過一樣，很自然地接回剛剛的話題。
+
+「所以主編後來還有說什麼？」
+
+珞塔很快又被帶回聊天裡。
+
+只是蒂利安默默看了一眼那支被反蓋的手機，又看了一眼阿格妮絲。
+
+她沒有說破，但她也不是沒發現。
+✦
+午餐時間結束後，辦公室很快又回到原本的節奏。
+
+鍵盤聲重新密集起來，電話與交談聲交錯，剛才短暫放鬆的氣氛像被迅速收回，每個人又重新進入自己的工作狀態
+
+阿格妮絲回到辦公室後先處理了幾封急件，確認完下午的會議內容，才終於有空停下來。她看了一眼時間，然後把手機拿起來
+
+那通未接來電還安靜地躺在畫面上。
+
+她盯著看了一秒，最後還是按下回撥，電話幾乎沒響多久就被接起來
+
+「抱歉，我剛剛在吃飯。」阿格妮絲先開口
+
+她的聲音壓得比平常低一些，像是不想讓外面的人聽見
+
+「如果打擾妳了，我很抱歉。」吉姆的聲音從另一端傳過來，低沉而緩慢
+
+阿格妮絲靠進椅背，「沒關係。」她說，「怎麼了？」
+
+電話那頭安靜了短短一瞬。
+
+然後吉姆開口。「妳什麼時候有空？」他停了一下才繼續說「要不要一起吃個晚餐？」
+
+阿格妮絲的視線下意識落到電腦螢幕上的行事曆
+
+其實她不是沒空，如果真的要排時間，她完全排得出來。
+
+只是她沉默了幾秒，沒有立刻回答。
+
+她不想讓自己看起來太快答應，於是她故意讓那個停頓多留了一會。
+
+「嗯……」她像是在思考，「明天應該可以。」
+
+電話另一端的吉姆似乎笑了一下，那個笑很淡，但透過聲音還是能感覺到
+
+「好。」接著他又問，「有沒有什麼不吃的？」
+
+阿格妮絲看著螢幕上的行程，嘴角微微揚了一點，「我還好。」她說，「但不要太嚇人的東西就好。」
+
+電話那頭的吉姆低低笑出聲。
+
+「放心。」他說，「我不會帶妳去吃生內臟。」
+
+阿格妮絲也忍不住笑了，那種原本還帶著一點試探的氣氛，忽然變得輕鬆很多
+
+「那明天六點半。」吉姆說，「我們在林肯中心前面碰面？」
+
+那附近到了晚上總帶著一種紐約特有的優雅感，燈光、音樂廳、穿著正式的人群，連空氣都像比其他地方更安靜一點
+
+阿格妮絲點了點頭，雖然他看不見。
+
+「好。」
+
+她說完的同時，順手打開行事曆，在明天晚上六點半的位置做了一個簡單的記號
+
+沒有寫名字，只是留下一個小小的標記。
+✦
+「恭喜妳啊，珞塔。」
+
+一道聲音突然從旁邊落下
+
+珞塔原本正低頭整理行事曆的筆記，聽見聲音才抬起頭。克莉希不知道什麼時候已經站到她桌邊，手裡還抱著平板，臉上掛著笑
+
+珞塔愣了一下，很快也禮貌地笑起來，「謝謝。」
+
+但她心裡還是下意識停了一拍。
+
+她和克莉希算不上不好，只是同組的人之間很少真正親近。大家表面都維持得很和氣，會幫忙、會聊天、會互相稱讚，但那種關係更像是一層被仔細維護的平衡
+
+因為每個人都知道，下一次被主編看見的人，不一定是誰。
+
+「我看了妳這次寫的文章。」克莉希說
+
+她的語氣聽起來很輕鬆，甚至帶著一點欣賞，「真的很厲害欸。」
+
+珞塔又說了一次謝謝。
+
+「我超羨慕妳有機會去那個畫展。」克莉希笑著說，「我聽說那場出席的來賓都很厲害耶。」
+
+她說這句話時，語尾微微拉長，聽起來像閒聊，但又帶著一點太剛好的重量
+
+珞塔聽得出來。
+
+但她還是很自然地接了下去，「畫作真的都很棒。」她笑了一下，「整個展覽氛圍也很好。」
+
+她沒有刻意強調自己，她只是把重點放回展覽本身。
+
+克莉希看著她，嘴角仍然掛著笑，然後很自然地伸手輕輕搭上她椅背，那個動作看起來親近，卻讓珞塔下意識繃緊神經
+
+「下次還有這種機會的話，也約我一起啊。」克莉希說，「感覺很好玩。」
+
+語氣依舊輕鬆，但那層被糖包起來的酸意，還是很淡地透了出來
+
+珞塔其實早就習慣這種感覺。
+
+在這個環境裡，被看見從來不是單純值得高興的事。當一個人開始被注意，就代表另一部分的人會開始比較、開始衡量、開始不平衡
+
+她心裡有一瞬間的無奈，但臉上的笑沒有變
+
+「好啊。」她說。
+
+自然得像真的只是普通約定。
+
+...............................................
+
+克莉希離開之後，珞塔表面上仍然維持著平常的狀態。
+
+她照樣回信、整理資料、修改文句，甚至還能很自然地回應旁邊同事的問題。但那幾句話卻像細小的刺一樣，卡在她思緒裡沒有完全散掉
+
+她太熟悉那種語氣了。
+
+那種笑著恭喜妳，卻又忍不住提醒妳「妳只是剛好得到機會」的語氣
+
+她其實一直都知道，這個產業裡，真正純粹替別人開心的人很少。大部分的人都太努力了，努力到很難不比較，也很難不在意誰突然被看見
+
+而她也並不是毫無防備的人，只是今天原本太開心了，開心到那幾句話反而顯得特別明顯
+
+整個下午，珞塔都有一點不在狀態。
+
+她盯著螢幕時會突然放空，手指停在鍵盤上幾秒才重新打字。有時候她甚至會無意識去想，克莉希到底是真的只是隨口說說，還是其實已經開始在意她
+
+這種情緒讓她很不舒服。
+
+所以到了傍晚，她難得沒有留下來加班
+
+她沒有想趕稿，也不想繼續待在這個空間裡消化那些微妙的人際情緒，她只是想讓腦袋空一下
+
+通常這種時候，她會去看電影。或者找一場小型表演，讓自己暫時沉進別人的故事裡
+
+她坐在位置上，拿起手機慢慢滑著今晚的活動資訊。螢幕上的光映在她臉上，辦公室裡的人已經開始陸續離開，周圍的聲音也慢慢變少
+
+她滑了一會兒，視線突然停住。
+
+是一間離她家不遠的小店，今晚有小型沙龍
+
+介紹裡寫著會有現場演奏與即興分享，空間不大，人數也有限，看起來不像那種熱鬧的活動，反而有種安靜的生活感
+
+珞塔看著那幾張照片，昏黃燈光、木頭桌椅、有人坐在角落聽音樂。她忽然覺得很適合今天
+
+於是她沒再猶豫，她把手機收起來，順手拿過包包，在時鐘剛好走到下班時間的那一刻站起身
+
+今天，她想讓自己暫時離開那些視線與比較。  
+✦
+那間沙龍比珞塔原本想像得還要小。
+
+它藏在一條不太起眼的街道二樓，入口沒有明亮招牌，只在樓梯旁掛著一盞暖黃色的小燈。推開門的瞬間，木頭與酒精混合的氣味便輕輕迎上來，空氣裡還帶著一點舊唱片似的溫度
+
+裡面的燈光很暗，但不是看不清人的那種，而是每張桌子都被剛好的暖光包圍著。空間不大，桌椅也擺得近，吧檯後方掛著幾幅畫與老電影海報，角落甚至還堆著幾把吉他與樂器箱
+
+整體不像正式表演場地，更像一群人約好一起躲進來度過夜晚的地方。
+
+「還有一個位置。」
+
+店員低聲對她說，然後帶著她往裡面走
+
+珞塔有些意外地發現自己得和別人併桌，不過她並不排斥。今晚她本來就只是想離開工作、離開那些複雜的人際與比較，來這裡待一會
+
+她在位置坐下後，小小地呼了一口氣。
+
+陌生人之間保持著很剛好的距離感，有人低聲聊天，有人安靜滑手機，也有人已經開始看著前方小小的表演區發呆
+
+珞塔看著眼前的環境，忍不住在心裡提醒自己——
+
+不准開始工作。
+
+不准分析。
+
+不准想專欄。
+
+今晚只是來放鬆。
+
+於是她刻意把手機收進包裡，只點了一杯調酒，然後安靜地靠著椅背，看著周圍
+
+沒多久，前方一側的深色布幕被輕輕拉開，兩個男人從後面走了出來
+
+珞塔原本還以為是服務生。
+
+其中一個人甚至還端著馬克杯，看起來完全不像準備上台的人。結果下一秒，其中一個人很自然地站到麥克風前，另一個則坐到高腳椅上抱起木吉他
+
+沒有正式介紹，甚至連燈光都沒特別切換。
+
+然後——歌聲突然響了起來。
+
+珞塔整個人愣了一下，那是一種距離很近的聲音。沒有大型音響，也沒有太重的編曲，吉他聲乾淨地鋪在空氣裡，人聲則貼著整個空間慢慢擴散開來。
+
+她幾乎是下意識睜大眼睛，原本還帶著一點觀察與新奇的狀態，很快就被那種氛圍拉走。
+
+周圍的人也慢慢安靜下來。
+
+有人輕輕跟著節奏晃酒杯，有人低著頭笑，也有人直接閉上眼聽。整個空間沒有誰刻意要求安靜，但大家都很自然地沉進去了
+
+歌曲是偏老派的英文爵士與民謠改編，旋律柔軟，偶爾帶一點藍調感。吉他聲與人聲之間的距離很近，甚至能聽見換氣與指尖擦過琴弦的細微聲音，那種不完美反而讓表演變得更真實
+
+珞塔靠著椅背，慢慢喝了一口酒。
+
+冰塊碰撞杯壁的聲音很輕。她看著台上的人，原本還有些混亂的思緒，也一點一點慢了下來
+
+珞塔後來幾乎忘了時間。
+
+一首歌接著一首歌，空間裡的氣氛慢慢變得更柔軟。表演者偶爾會低聲聊幾句創作的故事，也有人中途接手鋼琴，讓原本只有木吉他的聲音忽然多了另一種層次
+
+她很久沒有這樣純粹地沉進某個夜晚裡。不用觀察誰的語氣、不用思考文字要怎麼寫，也不用在腦袋裡整理素材
+
+她只是單純地聽。
+
+聽那些旋律怎麼慢慢把人的情緒拉出來，聽某些歌詞落進空氣裡時，整個空間會一起安靜下來
+
+她真的很喜歡這種感覺。
+
+喜歡那種陌生人聚在同一個地方，卻因為一首歌而短暫共享情緒的感覺
+
+其中有一首情歌讓整個空間安靜得特別明顯。唱歌的人沒有炫技，聲音甚至帶著一點粗糙感，但情緒卻濃得幾乎壓不住。副歌唱到一半時，吉他聲突然變輕，只剩下那道低低的人聲留在空氣裡。
+
+珞塔愣了一下。她原本還只是輕輕晃著酒杯，下一秒卻發現自己的眼眶有點熱
+
+歌聲裡的情感太真了。真到像有人把心裡那些平常藏起來的東西直接唱出來
+
+她低頭笑了一下，伸手輕輕碰了碰眼角，覺得自己這樣有點好笑，可她還是很喜歡
+
+兩個小時過得比她想像中快。
+
+等最後一首歌結束時，台上的人很隨意地說了聲「晚安」，周圍立刻響起不算熱烈卻很真誠的掌聲。有人開始重新聊天，有人繼續留在原位點餐，整個空間慢慢從剛才那種沉浸感裡鬆開
+
+雖然沙龍還會繼續營業，但表演已經結束了。
+
+珞塔坐在原地發了一下呆，然後她才慢慢呼出一口氣。
+
+心裡那種從下午開始卡著的不舒服，好像真的被沖淡了很多
+
+她拿起包包站起來。
+
+因為空間不大，她不想佔著位置，尤其外面似乎還有人陸續進來。於是她走到吧檯，把今晚的酒錢結清
+
+店員笑著和她說晚安，她也笑著回應。
+
+推開門時，外面的夜風迎面吹過來，帶著一點紐約夜晚的涼意。珞塔把頭髮往耳後撥了一下，心情比來的時候輕了很多
+
+她慢慢往家的方向走去。
+
+.........................................
+
+珞塔回到公寓的時候，時間已經不早了。
+
+她原本以為家裡應該又會是安安靜靜、空無一人的狀態，甚至在拿鑰匙時，腦中已經先浮現那種只有自己腳步聲的畫面
+
+結果門一打開，暖色燈光便先一步落進她眼裡
+
+客廳有人。
+
+珞塔微微愣了一下，不知道為什麼，那瞬間她心裡竟然感到輕輕的雀躍，像是某種自己都沒察覺的小期待被突然滿足
+
+修格斯今天在家。
+
+他坐在落地窗旁的位置，沙發側邊只開著一盞落地燈，暖黃色的光從他肩側灑下，把周圍照出一小圈安靜的範圍。窗外是紐約深夜還沒完全熄滅的燈火，而他整個人陷在那片燈光與夜色之間
+
+他手裡拿著一本書。
+
+鼻樑上架著一副無框眼鏡。
+
+鏡片在燈光下偶爾反出一點很淡的光，讓他原本就冷淡的輪廓變得更乾淨。低頭看書時，眉眼顯得格外專注，甚至帶著一點難以靠近的沉靜感
+
+聽見開門聲後，他抬起頭，目光落到她身上
+
+「回來了。」聲音低低的
+
+珞塔站在玄關，莫名有種自己像剛從外面玩回家的感覺。她一邊彎腰脫下高跟鞋，一邊笑著回，「嗯。」
+
+她把鞋放好之後，腳步不自覺往客廳那邊走近了一點
+
+而修格斯已經重新把視線落回書頁上。
+
+珞塔站在旁邊看了他一眼。然後心裡突然冒出一個很誠實的念頭——
+
+他戴眼鏡真的好看得太過分了。
+
+不是那種刻意營造的帥氣，而是那種在完全沒意識到自己很好看的狀態下，反而更讓人移不開視線的類型。
+
+落地燈的光落在他的側臉上，鼻樑、下顎、眼鏡邊緣，全都被柔柔勾出輪廓。修格斯翻頁時，手指輕輕壓住書頁的動作甚至都好看
+
+珞塔忽然有點理解，為什麼有些人會對某種生活感毫無抵抗力
+
+因為真的太致命了。
+
+珞塔原本已經準備直接回房間，她甚至都轉過身了，腳步卻又停在客廳邊緣
+
+剛剛那場沙龍留下來的餘韻還在她心裡晃著，讓她忽然很想說點什麼。可能是因為今晚太喜歡了，也可能是因為眼前這個坐在燈光下看書的人，莫名讓人有種可以分享的安心感
+
+於是她又轉回來。「我剛剛去了一間很棒的沙龍。」她忍不住開口
+
+修格斯抬起眼。
+
+珞塔站在客廳與走廊交界，開始跟他講剛剛的小店、現場的氛圍，還有那些突然開始唱歌的表演者。她越說越投入，連手勢都跟著多起來，眼睛亮亮的，像還沒完全從那兩個小時裡抽離
+
+修格斯看向珞塔，他安靜聽著，沒有打斷，也沒有敷衍附和
+
+等她說完之後，他才低低開口。
+
+「是《Velvet Hour》嗎？」
+
+珞塔瞬間愣住，她睜大眼看著他，「你怎麼知道？」
+
+修格斯看著她的表情，嘴角很淡地揚起
+
+他把書輕輕闔上，手指還停在封面邊緣，「那是我朋友開的店。」
+
+珞塔整個人都亮了「真的假的？！」她幾乎往前走了一步。
+
+那種驚喜來得太突然，讓她有種世界忽然變小的感覺。明明她只是隨便找了一間想放空的小店，結果居然又和修格斯有關
+
+修格斯看著她，聲音仍舊淡淡的，「裡面幾個表演的人我也認識。」
+
+他靠回沙發，「之前有合作過幾個劇本。」
+
+他說得很輕鬆，輕鬆得像只是普通朋友之間的小連結
+
+但在珞塔眼裡，修格斯此刻簡直像在發光。
+
+她原本就對那種能做出「讓人產生情緒」的創作者特別沒抵抗力，而現在發現修格斯不只做音樂，甚至還和這種空間、這種表演世界有連結時，她看他的眼神幾乎完全藏不住崇拜
+
+修格斯看著她。
+
+她那雙眼睛又變得亮亮的，像某種小動物終於找到很喜歡的東西時，會不自覺露出的表情
+
+他的耳根又紅了，心裡莫名冒出一種微妙的情緒，於是他偏開視線緩一緩
+
+「下次如果還有其他活動。」他重新看向她，「我可以帶妳去。」
+
+珞塔幾乎是立刻睜大眼。
+
+「真的？」她開心得太明顯了，以至於她連回去房間的過程都在小小聲歡呼
+
+那種純粹的反應甚至讓修格斯忍不住又笑了一點。  
+</script>
+
+      <!-- =========================
+           小說正文結束
+      ========================= -->
+
+      <div class="chapter-ending">
+        END OF CHAPTER 8
+      </div>
+
+    </article>
+
+    <!-- 上一章與下一章 -->
+
+    <nav class="chapter-bottom-navigation">
+
+      <a href="omn-07.html">
+        ← PREVIOUS · CHAPTER 7
+      </a>
+
+      <a href="omn-09.html">
+        NEXT · CHAPTER 9 →
+      </a>
+
+    </nav>
+
+    <!-- 留言區 -->
+
+    <section class="chapter-comments">
+
+      <h2>Readers' Notes</h2>
+
+      <p class="chapter-comments-description">
+        Leave your thoughts within the archive.
+      </p>
+
+      <iframe
+        src="https://script.google.com/macros/s/AKfycbzBm39IqxbCQGk3Th2T6lR0eBxl9tFafBmEsKtnKP5paCqUdiP7wb1mpLK53hRLxWLw/exec?chapter=omn-08"
+        title="OMN Chapter 8 Comments"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- =========================
+     標題圖自動顯示
+========================= -->
+
+<script>
+
+const chapterCover = document.getElementById("chapter-cover");
+const chapterImage = document.getElementById("chapter-image");
+
+const imageUrl = chapterCover.dataset.src.trim();
+
+if (
+  imageUrl &&
+  !imageUrl.startsWith("【")
+) {
+
+  chapterCover.addEventListener("load", () => {
+    chapterImage.hidden = false;
+  });
+
+  chapterCover.addEventListener("error", () => {
+    chapterImage.hidden = true;
+  });
+
+  chapterCover.src = imageUrl;
+
+}
+
+</script>
+
+<!-- =========================
+     原稿呈現
+     自動保留文字排版
+     自動置中場景分隔符號
+========================= -->
+
+<script>
+
+const original = document
+  .getElementById("chapter-original")
+  .textContent
+  .replace(/^\n/, "")
+  .replace(/\n$/, "");
+
+const content = document
+  .getElementById("chapter-content");
+
+const sections = original.split(
+  /^([ \t]*✦[ \t]*|[ \t]*———[ \t]*|\(加一個符號）)$/m
+);
+
+sections.forEach((section, index) => {
+
+  if (index % 2 === 1) {
+
+    const separator = document.createElement("span");
+
+    if (section.trim() === "———") {
+
+      separator.className = "scene-dash";
+      separator.textContent = "———";
+
+    } else {
+
+      separator.className = "scene-break";
+      separator.textContent = "✦";
+
+    }
+
+    content.appendChild(separator);
+
+  } else {
+
+    content.appendChild(
+      document.createTextNode(section)
+    );
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
