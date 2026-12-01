@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<title>Chapter 12 — Just the way you are | OMN | RotaRS</title>
+
+<link rel="stylesheet" href="../../../style.css?v=5">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #211811;
+  color: #e9ddcc;
+  font-family: "Noto Serif TC", serif;
+}
+
+.chapter-main {
+  min-width: 0;
+  padding-top: calc(var(--header-height, 100px) + 40px);
+  padding-bottom: 90px;
+}
+
+/* =========================
+   上方章節導覽
+========================= */
+
+.chapter-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.chapter-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+.chapter-navigation a:hover {
+  color: #fff2df;
+}
+
+.chapter-navigation a:focus-visible {
+  outline: 2px solid #c9b69b;
+  outline-offset: 5px;
+}
+
+/* =========================
+   羊皮紙閱讀區
+========================= */
+
+.chapter-paper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 65px 65px 75px;
+
+  background-color: #c7b49a;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(246,231,208,.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #d3c1a8 0%,
+      #c7b49a 52%,
+      #b8a187 100%
+    );
+
+  border: 1px solid #8c745d;
+
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 35px rgba(84,59,39,.06);
+}
+
+.chapter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(91,65,45,.35);
+  pointer-events: none;
+}
+
+/* =========================
+   章節標題
+========================= */
+
+.chapter-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.chapter-series {
+  margin: 0 0 24px;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.chapter-number {
+  margin: 0 0 12px;
+  color: #725844;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-title {
+  margin: 0;
+  color: #35251c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.chapter-heading-rule {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: rgba(91,65,45,.5);
+}
+
+/* =========================
+   章節標題圖
+========================= */
+
+.chapter-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 55px;
+}
+
+.chapter-image[hidden] {
+  display: none;
+}
+
+.chapter-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* =========================
+   正文
+   保留原稿換行、空格及空行
+========================= */
+
+.chapter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  color: #382a21;
+  font-family: "Noto Serif TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.25;
+  letter-spacing: .5px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   星星場景分隔符號
+========================= */
+
+.scene-break {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   長破折號場景分隔符號
+========================= */
+
+.scene-dash {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  letter-spacing: 3px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   章節結尾
+========================= */
+
+.chapter-ending {
+  margin: 65px auto 0;
+  text-align: center;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   下方章節導覽
+========================= */
+
+.chapter-bottom-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.chapter-bottom-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.chapter-bottom-navigation a:hover {
+  color: #fff2df;
+}
+
+/* =========================
+   留言區
+========================= */
+
+.chapter-comments {
+  margin-top: 55px;
+  padding: 35px 25px;
+  border: 1px solid rgba(201,182,155,.35);
+  background: rgba(0,0,0,.12);
+}
+
+.chapter-comments h2 {
+  margin: 0 0 12px;
+  color: #e9ddcc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.chapter-comments-description {
+  margin: 0 0 25px;
+  color: #c9b69b;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.chapter-comments iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+  background: transparent;
+}
+
+/* =========================
+   iPad
+========================= */
+
+@media (min-width:701px) and (max-width:1100px) {
+
+  .chapter-paper {
+    padding: 55px 40px 65px;
+  }
+
+  .chapter-content {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+}
+
+/* =========================
+   手機
+========================= */
+
+@media (max-width:700px) {
+
+  .chapter-main {
+    padding-top: calc(var(--header-height,100px) + 25px);
+    padding-bottom: 110px;
+  }
+
+  .chapter-navigation a {
+    font-size: 13px;
+  }
+
+  .chapter-paper {
+    padding: 45px 23px 55px;
+  }
+
+  .chapter-paper::before {
+    inset: 8px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 45px;
+  }
+
+  .chapter-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-number {
+    font-size: 16px;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .chapter-image {
+    margin-bottom: 35px;
+  }
+
+  .chapter-content {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+  }
+
+  .scene-break,
+  .scene-dash {
+    margin: 35px auto;
+  }
+
+  .chapter-comments {
+    padding: 25px 12px;
+  }
+
+  .chapter-comments iframe {
+    min-height: 650px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body class="characters-page">
+
+<div class="site">
+
+  <!-- 網站標頭 -->
+
+  <header class="site-header">
+
+    <a href="../../../home.html" class="brand">
+
+      <img
+        src="../../../images/IMG_1497.png"
+        alt="RotaRS Logo"
+        class="brand-logo"
+      >
+
+      <div class="brand-text">
+        <span class="brand-name">RotaRS</span>
+        <span class="brand-subtitle">THE LITERARY ARCHIVE</span>
+      </div>
+
+    </a>
+
+  </header>
+
+  <!-- 側邊導覽 -->
+
+  <aside class="sidebar">
+
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+
+      <a href="../../../home.html" class="nav-link">
+        HOME
+      </a>
+
+      <a href="../../../library.html" class="nav-link">
+        LIBRARY
+      </a>
+
+      <a href="../../../characters.html" class="nav-link">
+        CHARACTERS
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">ROTA SILVER</div>
+
+  </aside>
+
+  <!-- 主要閱讀區 -->
+
+  <main class="main-content chapter-main">
+
+    <nav class="chapter-navigation">
+
+      <a href="../novel-omn.html">
+        ← BACK TO OMN
+      </a>
+
+      <a href="omn-11.html">
+        PREVIOUS · CHAPTER 11
+      </a>
+
+    </nav>
+
+    <article class="chapter-paper">
+
+      <header class="chapter-heading">
+
+        <p class="chapter-series">OMN</p>
+
+        <p class="chapter-number">CHAPTER 12</p>
+
+        <h1 class="chapter-title">Just the way you are</h1>
+
+        <div
+          class="chapter-heading-rule"
+          aria-hidden="true"
+        ></div>
+
+      </header>
+
+      <!-- =========================
+           標題圖網址放置區
+      ========================= -->
+
+      <div class="chapter-image" id="chapter-image" hidden>
+
+        <img
+          id="chapter-cover"
+          data-src="【在這裡貼上標題圖網址】"
+          alt="Just the way you are"
+        >
+
+      </div>
+
+      <!-- =========================
+           小說正文開始
+      ========================= -->
+
+      <div class="chapter-content" id="chapter-content"></div>
+
+<script type="text/plain" id="chapter-original">
+桌上的鬆餅剛送上來時還帶著熱氣，表面灑著薄薄糖粉，旁邊放著新鮮莓果與一小盅楓糖。珞塔切下一小塊放進嘴裡時，鬆軟香氣幾乎讓她下意識瞇了下眼
+
+「這個好好吃。」
+
+桑奎恩看著她那副滿足的表情，忍不住笑了「很高興聽到妳這樣說。」
+
+米卡則已經舒服到快睡著了。牠趴在旁邊的寵物墊上，偶爾睜開眼看看桑奎恩，確認人還在，便又安心地閉上眼
+
+而桑奎恩也開始慢慢和她聊起米卡的事情。
+
+從第一次見到牠開始，那時候的米卡還不像現在這樣親人
+
+剛被帶回機構時甚至有點營養不良，對聲音也很敏感，只要有人突然靠近就會立刻躲起來
+
+桑奎恩靠著椅背，語氣帶著那種回想日常時很自然的溫柔，他開始細數米卡小時候做過的事
+
+咬爛拖鞋。
+
+把抱枕拖進浴室。
+
+半夜偷翻垃圾桶。
+
+甚至有一次趁他洗澡時，把整包衛生紙拖出來咬得到處都是。
+
+「我有一天下班回家，客廳像下雪。」
+
+珞塔直接笑到肩膀都微微縮起來「天啊。」
+
+桑奎恩自己講到這裡也笑了。
+
+「我那時候真的差點崩潰，但後來發現牠只是太沒有安全感了。」
+
+他說這句話時，視線下意識落向米卡
+
+黃金獵犬仍安靜趴在那裡。下午的風吹動牠耳朵旁邊的毛，整隻狗看起來溫暖又安心
+
+珞塔一邊吃著鬆餅，一邊很認真地聽著。
+
+她甚至沒有發現，自己已經完全沉進桑奎恩描述的那些生活片段裡。那些其實都只是很普通的小事
+
+可不知道為什麼，從桑奎恩嘴裡說出來時，卻讓人覺得很舒服。
+
+就在這時桌上的手機忽然震動了起來
+
+"嗡——"
+
+珞塔低頭看了一眼，螢幕上顯示的名字讓她微微愣住————是菲爾。
+
+她下意識皺了下眉，因為菲爾平常幾乎不太打電話
+
+他更習慣傳訊息，甚至很多時候連語音都很少。除非真的有什麼急事，不然他不太會直接撥電話
+
+珞塔心裡忽然升起一點不太好的預感。
+
+而桑奎恩也注意到她表情變了，他很自然停下原本的話題「沒關係，妳先接吧。」
+
+珞塔回過神，朝他露出一點抱歉的神情
+
+「不好意思。」她很快接起電話「喂？」
+
+電話另一頭先是一陣很亂的背景聲。像有人在走動，還隱約能聽見廣播與推床輪子滑過地面的聲音
+
+接著才傳來菲爾的聲音。
+
+「珞塔……」他的聲音比平常低很多，甚至帶著一種壓不住的慌亂
+
+珞塔心口瞬間沉了一下「怎麼了？」
+
+電話那頭短暫安靜了幾秒，接著菲爾才很艱難地開口
+
+「蒂利安從樓梯上摔下去了。」
+
+珞塔猛地坐直身體，而菲爾的聲音也越來越啞。
+
+「我現在帶她來急診……」
+
+背景裡似乎有人正在說話，還有機器運作聲混在一起。
+
+菲爾呼吸很亂「對不起……」
+
+他聲音甚至開始有點哽住「我剛剛明明就在旁邊……」那種強烈的自責幾乎藏不住
+
+珞塔立刻放輕聲音「菲爾。」她很快打斷他「先冷靜。」
+
+她知道現在最需要穩住的人是他「蒂利安現在狀況怎麼樣？有意識嗎？」
+
+菲爾深深吸了一口氣，像努力讓自己冷靜
+
+「有，醫生說目前看起來沒有失去意識……但還在檢查。」
+
+珞塔這才稍微鬆了一口氣，但她仍然能感覺到菲爾整個人快崩潰了。
+
+她放緩語氣「沒事，我現在過去，你們在哪間醫院？」
+
+菲爾很快報出名字。珞塔一邊聽，一邊已經開始低頭收拾包包
+
+「好。」她迅速站起身「我馬上到。」
+
+電話掛斷後，原本還溫暖放鬆的午後氣氛像一下子被抽走了，珞塔臉上的笑意也完全消失。
+
+桑奎恩幾乎立刻察覺事情不對「發生什麼事了？」
+
+珞塔抬起頭，神情已經變得很認真「我朋友受傷了。」
+
+她快速拿起外套「我得去醫院。」
+
+「我載妳去吧。」
+
+桑奎恩幾乎是在珞塔站起身的同時開口，他的反應很快，甚至已經下意識準備拿車鑰匙。
+
+但珞塔卻還是搖了搖頭「沒關係。」
+
+她努力讓自己語氣聽起來平穩一點，可聲音裡還是壓不住焦急。
+
+「真的不好意思……」她一邊把包包重新背好，一邊勉強朝桑奎恩露出一點抱歉的笑
+
+桑奎恩看得出來她現在整個人都已經繃起來了，於是他也沒有硬留她，只是很快站起身「那至少我陪妳到路口攔車。」
+
+珞塔這次沒有拒絕。
+
+午後原本舒服悠閒的氣氛，忽然被一種急促感取代，米卡似乎也察覺到不對，原本還懶洋洋趴著的牠抬起頭，看著珞塔匆忙的動作
+
+兩人一路快步走出餐廳。
+
+而珞塔幾乎是一到路邊便立刻伸手攔車。
+
+黃色計程車在陽光下緩緩停住時，她甚至來不及多想從這裡回曼哈頓市區的車資會有多驚人。
+
+她現在腦子裡只剩一件事。
+
+她想趕快到醫院。
+
+「到了跟我說一聲。」桑奎恩站在車門旁低聲說
+
+珞塔點點頭「今天真的不好意思。」
+
+「不要管這個了。」桑奎恩看著她，語氣很輕「路上小心。」
+
+珞塔最後朝他點了點頭，很快坐進車裡。車門關上的瞬間，外面的陽光與庭院氣氛像一下子被隔絕開來。
+
+司機才剛開上主要道路，珞塔就立刻低頭拿出手機。
+
+她先傳訊息給阿格妮絲，而對方幾乎秒讀
+
+原來阿格妮絲也已經接到菲爾的電話，正在趕去醫院的路上，兩人一路不斷互相更新狀況
+✦
+窗外的景色快速往後退去。
+
+原本安靜悠閒的街區重新變回紐約熟悉的節奏，車流、喇叭聲、紅燈與高樓不斷交錯。珞塔坐在後座，指尖幾乎沒停下來過
+
+她其實很少看到菲爾那麼慌，甚至慌到聲音都快哭了
+
+這讓她胸口那種不安感一直壓不下去。
+
+等車子終於停在醫院門口時，時間已經接近傍晚，珞塔幾乎是立刻推開車門下車
+
+醫院入口前依舊人來人往，救護車停在一旁，玻璃門不斷開開關關，空氣裡瀰漫著消毒水味與急診特有的混亂感
+
+而就在她快步走進大廳時，另一道熟悉身影也剛好從旋轉門進來
+
+阿格妮絲。
+
+她顯然也是匆忙趕來的，連外套都還沒完全整理好，兩人視線對上的瞬間，幾乎不需要多說什麼。
+
+「有消息嗎？」珞塔立刻問
+
+阿格妮絲搖頭。
+
+「菲爾只傳病房號碼。」
+
+兩人很快一起往電梯方向走去，匆忙的腳步踩過醫院地面的聲音急促地交錯著
+
+而原本溫暖悠閒的週末午後，也徹底被另一種情緒覆蓋了。
+
+.................................
+
+五樓的病房區比急診安靜許多。
+
+走廊盡頭那間靠窗病房裡，午後最後一點陽光正斜斜灑進來，把白色病床與地面照得很亮
+
+菲爾始終坐在病床旁邊，他低著頭，雙手緊緊握著蒂利安的手，手指甚至還有些微微發抖。平常總是溫柔安靜的人，此刻卻像整個人都被壓垮了一樣，眼眶從剛剛開始就一直泛紅
+
+病房很安靜，只剩儀器規律運作的聲音
+
+而蒂利安安靜躺在病床上，因為止痛藥與疲憊睡著了，呼吸很輕
+
+菲爾看著她，胸口卻像被什麼狠狠壓住。他腦子裡一直重複著剛剛的畫面
+
+那聲摔落聲。
+
+蒂利安跌下樓梯的瞬間。
+
+還有她痛到臉色發白卻努力對他說「沒事」的樣子。
+
+他甚至不敢閉眼，因為只要一閉上眼，那個畫面就會重新出現
+
+為什麼會沒注意到。
+
+為什麼會那麼粗心。
+
+為什麼偏偏是她受傷。
+
+為什麼——
+
+病房門就在這時被輕輕推開，菲爾幾乎是立刻抬起頭
+
+而珞塔與阿格妮絲也在走進病房的瞬間，看見了坐在病床邊的他。那一瞬間，菲爾像終於意識到自己剛剛眼角濕了
+
+他立刻低下頭，故作冷靜地抬手抹掉眼尾那點濕意，動作甚至有點狼狽
+
+珞塔和阿格妮絲沒有拆穿，只是很快將視線落向病床上的蒂利安
+
+她似乎正在睡。
+
+右腳打著石膏，被稍微墊高固定，左手手肘也纏著厚厚繃帶與固定板。除此之外，臉上雖然有點擦傷與蒼白，但至少看起來沒有更嚴重的外傷
+
+兩人原本一路繃著的情緒，終於稍微鬆了一口氣
+
+至少人是平安的。
+
+病房裡安靜了幾秒，最後是阿格妮絲先低聲開口「醫生怎麼說？」
+
+菲爾低著頭，聲音啞得很明顯「主要是骨折。」
+
+他努力讓自己說得平穩一點「醫生說還要再觀察有沒有腦震盪。」可話才剛說完，他呼吸卻明顯亂了一瞬
+
+像光是重新講一次經過，都讓他快喘不過氣
+
+珞塔很快察覺到了。
+
+她看著菲爾那副明顯快撐不住的樣子，沒有多說什麼，只是輕輕伸手搭住他的肩
+
+「菲爾。」她放輕聲音「陪我出去一下。」
+
+菲爾原本還想說自己沒事，可珞塔掌心傳來的溫度卻像終於讓他意識到，他真的已經快撐不住了
+
+於是他最後還是低低點了點頭，珞塔陪著他慢慢走出病房
+
+門關上的瞬間，病房裡重新安靜下來。只剩阿格妮絲留在床邊，她低頭看著睡著的蒂利安
+
+平常總是最有精神、最會笑的人，現在卻安安靜靜躺在病床上，連嘴唇都沒什麼血色
+
+阿格妮絲看著看著，胸口也慢慢沉了下來。她伸手，輕輕替蒂利安把額前亂掉的頭髮整理好
+
+而就在阿格妮絲替蒂利安整理頭髮時，病床上的她忽然很輕地開口
+
+「……他走了嗎？」
+
+聲音很小，甚至還帶著剛睡醒的沙啞。
+
+阿格妮絲微微一愣，低頭才發現蒂利安其實早就醒了，只是一直沒有睜開眼。
+
+「嗯。」阿格妮絲放輕聲音「珞塔帶他出去透透氣。」
+
+蒂利安安靜了幾秒，接著才慢慢睜開眼睛。
+
+而阿格妮絲也在那瞬間看見，她眼眶其實早就紅了，彷彿她剛剛一直都在忍
+
+蒂利安望著病房天花板，聲音輕得快散掉
+
+「我根本不敢睜開眼睛……」
+
+阿格妮絲沒有打斷她，只是安靜坐在旁邊聽
+
+蒂利安吸了吸鼻子，眼淚終於慢慢從眼角滑下來。
+
+「都是我的錯。」她說這句話時，甚至不敢看阿格妮絲「我原本只是想洗衣服而已。」
+
+她聲音開始微微發顫。
+
+「菲爾那時候明明有叫我等一下，他說他晚點會幫我拿下去洗……」
+
+阿格妮絲安靜望著她。
+
+而蒂利安卻越說越自責。
+
+「可是我就想說沒關係。」
+
+「我也可以幫忙。」
+
+她低聲哽了一下「結果我一時貪心，抱著床單，又抱著整籃衣服一起下樓……」
+
+「然後我就沒看到樓梯……」
+
+那瞬間大概真的摔得很痛。因為蒂利安光是回想，身體都還微微縮了一下。
+
+「我根本來不及反應，就直接滾下去了……」
+
+病房重新安靜下來，只剩她努力壓住哭聲時有點亂掉的呼吸
+
+過了好幾秒，蒂利安才終於小聲說「是我害菲爾那麼難過。」
+
+她閉上眼，眼淚又掉了下來。
+
+「他剛剛一直在發抖，我從來沒看過他那樣……」
+
+那語氣裡最重的情緒，甚至不是痛。
+
+而是愧疚。
+
+阿格妮絲看著病床上的蒂利安。平常總是最會照顧別人情緒、最會活絡氣氛的人，現在卻因為看到菲爾崩潰的樣子而難過成這樣
+
+她沉默了一會兒，最後才很輕地開口。
+
+「蒂利安。」
+
+蒂利安慢慢睜開紅著的眼睛。
+
+阿格妮絲伸手，輕輕握住她沒受傷的那隻手。
+
+「妳知道嗎。」
+
+她聲音很低，也很溫柔。
+
+「真正愛妳的人，本來就會因為妳受傷而難過。」  
+✦
+醫院走廊的燈光冷白而安靜
+
+珞塔帶著菲爾走到走廊盡頭的自動販賣機旁
+
+菲爾從剛剛開始就一直低著頭，整個人像被抽乾力氣一樣，連肩膀都還緊繃著
+
+珞塔沒多說什麼，只是低頭投了幾枚硬幣。飲料掉下來的聲音在安靜走廊裡顯得格外清楚
+
+她彎腰拿起那瓶運動飲料，遞給菲爾。
+
+菲爾低聲開口「我不——」
+
+「喝掉。」珞塔直接打斷他，甚至沒有給他拒絕的空間。她語氣不重，卻帶著一種難得的強硬感
+
+菲爾抬起頭，看了她兩秒，最後還是乖乖接過飲料，他低頭把瓶蓋轉開，慢慢喝了幾口
+
+冰涼液體滑過喉嚨時，他像終於稍微找回一點呼吸，接著，他長長吐出一口氣，那口氣裡全是壓到現在的情緒。
+
+走廊安靜了幾秒。
+
+最後，菲爾忽然很低地開口「……我很抱歉。」
+
+珞塔轉頭看向他
+
+菲爾低著頭，聲音沙啞得厲害
+
+「我沒照顧好她。」那語氣裡全是自責，像他真的把所有責任都攬到自己身上了
+
+珞塔看著他，幾乎沒有猶豫便開口「不要道歉，這是意外，不是你的錯。」
+
+菲爾沒有說話。
+
+珞塔則輕輕坐到他旁邊，伸手拍了拍他的背「而且你已經把蒂利安照顧得很好了。」
+
+菲爾微微一怔。
+
+珞塔低頭笑了一下「真的，她跟你同居之後，氣色好超多。」
+
+菲爾終於抬起頭，而珞塔則開始很認真地細數
+
+「比以前更常笑。」
+
+「吃飯也比較正常。」
+
+「最重要的是——」
+
+她忽然故意壓低聲音。
+
+「臉頰還多了一點點肉。」
+
+菲爾原本還紅著眼睛，卻還是被這句話逗得微微笑了
+
+而珞塔立刻伸出手警告「但你絕對不能讓蒂利安知道我這樣說。」
+
+菲爾終於低低笑出聲，那笑聲很淡，卻總算不像剛剛那樣快窒息了。
+
+可笑完後，他眼眶卻又重新慢慢紅了。
+
+「接下來就好好幫她養傷就好了。」珞塔看著他，聲音也慢慢放柔下來「沒事的。」
+
+她很輕地拍了拍他的背。
+
+珞塔繼續低聲說「有什麼需要幫忙的，就跟我們說，不要一個人撐著。」
+
+菲爾皺著鼻子，努力忍著眼淚，最後還是很輕地點了點頭
+
+而珞塔看著他那副快哭卻又拼命忍住的樣子，她向前很輕地抱了他一下
+
+像在告訴他：
+
+你已經做得很好了。
+✦
+珞塔帶著菲爾重新回到病房時，裡面的燈已經亮了。原本斜照進來的夕陽也慢慢退去，只剩窗外灰藍色的傍晚天光停留在玻璃上
+
+阿格妮絲正站在病床旁邊替蒂利安調整床的高度，病床升降時發出輕微機械聲，而蒂利安則皺著臉，小心翼翼地配合移動。
+
+菲爾一看見她醒著，幾乎是立刻快步走了過去。
+
+「現在怎麼樣？」他聲音裡還帶著剛剛壓不住的緊張「頭會暈嗎？還有沒有哪裡痛？」
+
+一邊問，他已經很自然地伸手幫忙扶住蒂利安肩膀，接替阿格妮絲調整病床角度
+
+蒂利安看著他那副緊張到不行的模樣，反而輕輕笑了。
+
+「我沒事啦。」她聲音還有點虛弱，但比剛剛穩定許多「頭不暈。」
+
+她動了動唯一還能比較自由活動的那隻手，接著又無奈地低頭看了一眼自己的石膏
+
+「只是現在什麼都不能動。」那語氣聽起來甚至還有點委屈
+
+阿格妮絲很自然地往旁邊讓開，把病床內側的位置留給菲爾
+
+而她自己則和珞塔一起站到床尾。
+
+兩人看著病床上的蒂利安與守在旁邊的菲爾，原本一路提著的心，終於慢慢放下來不少，至少現在看起來，狀況比她們最壞的想像好很多
+
+珞塔雙手抱著胸，故意板起臉「接下來妳最好給我認命休息。」
+
+蒂利安抬起眼。
+
+珞塔很認真地補了一句：
+
+「不要再想工作的事。」
+
+蒂利安原本還想嘴硬，可眼神卻很快心虛地飄開
+
+阿格妮絲幾乎瞬間就看穿她在想什麼「妳那些報表，會有人接手的」
+
+蒂利安原本還皺著眉，一聽見這句，終於慢慢鬆開肩膀「……好吧。」
+
+............................
+
+病房裡的氣氛也終於慢慢恢復平常。
+
+後來的時間裡，她們就這樣陪著蒂利安聊天。天色也在不知不覺間慢慢暗了下來
+
+窗外的紐約夜景重新亮起，高樓燈火一點一點浮現在玻璃窗外
+
+直到病房燈光成為室內唯一光源時，蒂利安終於忍不住開始趕人。
+
+「好了啦。」
+
+她躺在床上，很無奈地看著珞塔和阿格妮絲
+
+「妳們快回家休息，妳們兩個明天不是還有工作？」
+
+珞塔皺眉「可是——」
+
+「沒有可是。」蒂利安難得語氣堅定「菲爾在這裡啊。」
+
+她轉頭看了一眼坐在旁邊的菲爾
+
+菲爾也很快低聲補了一句「我會陪她。」那語氣溫柔得幾乎沒有任何猶豫
+
+最後，珞塔和阿格妮絲只能無奈地笑了。她們拿起外套與包包，準備離開病房
+
+而在門關上前，珞塔還看見菲爾低頭很輕地替蒂利安把滑下來的被子重新蓋好
+
+病房燈光暖暖的。
+
+而那兩個人待在一起的畫面，也安靜得讓人不忍心打擾。
+✦
+醫院一樓的大門緩緩在身後關上。
+
+晚上的風立刻迎面吹了過來。帶著一點初春夜晚微涼的濕氣，也終於把醫院裡那股壓抑緊繃的氣氛稍微吹散了一點
+
+珞塔和阿格妮絲一起站在門口階梯前，幾乎同時長長吐出一口氣
+
+珞塔抬頭看著那些燈光，忽然低低笑了一下
+
+「真是個不可思議的週末。」她說這句話時，腦子裡其實還有點亂
+
+從早上在陽光底下和桑奎恩一起參加公益活動，到下午那場舒服得近乎讓人沉醉的庭院約會，再到菲爾那通讓人心臟瞬間發冷的電話
+
+阿格妮絲站在她旁邊，也輕輕笑了「是啊。」
+
+她低頭整理了一下被風吹亂的頭髮。
+
+「像雲霄飛車一樣。」
+
+而她腦海裡閃過的畫面，則是昨晚林肯中心前的燈光、吉姆低頭吻她時的樣子，還有今天突然接到菲爾電話時，那種整個人瞬間清醒過來的錯愕感
+
+人生有時候真的很奇怪，明明前一秒還在心動，下一秒卻已經站在醫院急診門口
+
+兩人安靜了幾秒，晚風吹過街道
+
+阿格妮絲最後先開口
+
+「早點回家休息吧。」
+
+珞塔轉頭看向她，點了點頭
+
+「好。」
+
+以往這種時候，她們通常會一起行動。
+
+一起搭車、一起回阿格妮絲公寓，然後窩在沙發上繼續聊今天發生的事
+
+然而此刻的她們只是站在夜色裡互相說了晚安，然後慢慢朝相反的方向
+
+阿格妮絲朝左側地鐵入口方向走，身影很快融進夜晚人群裡
+
+而珞塔則拉緊外套，往右邊公車站牌的方向慢慢走去
+
+晚上的紐約依舊很亮。
+
+車燈從身旁掠過，遠處的車緩緩進站，風裡帶著城市夜晚特有的氣味
+
+而這個精彩又混亂的週末，終究還是要結束了。
+</script>
+
+      <!-- =========================
+           小說正文結束
+      ========================= -->
+
+      <div class="chapter-ending">
+        END OF CHAPTER 12
+      </div>
+
+    </article>
+
+    <!-- 上一章與下一章 -->
+
+    <nav class="chapter-bottom-navigation">
+
+      <a href="omn-11.html">
+        ← PREVIOUS · CHAPTER 11
+      </a>
+
+      <a href="omn-13.html">
+        NEXT · CHAPTER 13 →
+      </a>
+
+    </nav>
+
+    <!-- 留言區 -->
+
+    <section class="chapter-comments">
+
+      <h2>Readers' Notes</h2>
+
+      <p class="chapter-comments-description">
+        Leave your thoughts within the archive.
+      </p>
+
+      <iframe
+        src="https://script.google.com/macros/s/AKfycbzBm39IqxbCQGk3Th2T6lR0eBxl9tFafBmEsKtnKP5paCqUdiP7wb1mpLK53hRLxWLw/exec?chapter=omn-12"
+        title="OMN Chapter 12 Comments"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- =========================
+     標題圖自動顯示
+========================= -->
+
+<script>
+
+const chapterCover = document.getElementById("chapter-cover");
+const chapterImage = document.getElementById("chapter-image");
+
+const imageUrl = chapterCover.dataset.src.trim();
+
+if (
+  imageUrl &&
+  !imageUrl.startsWith("【")
+) {
+
+  chapterCover.addEventListener("load", () => {
+    chapterImage.hidden = false;
+  });
+
+  chapterCover.addEventListener("error", () => {
+    chapterImage.hidden = true;
+  });
+
+  chapterCover.src = imageUrl;
+
+}
+
+</script>
+
+<!-- =========================
+     原稿呈現
+     自動保留文字排版
+     自動置中場景分隔符號
+========================= -->
+
+<script>
+
+const original = document
+  .getElementById("chapter-original")
+  .textContent
+  .replace(/^\n/, "")
+  .replace(/\n$/, "");
+
+const content = document
+  .getElementById("chapter-content");
+
+const sections = original.split(
+  /^([ \t]*✦[ \t]*|[ \t]*———[ \t]*|\(加一個符號）)$/m
+);
+
+sections.forEach((section, index) => {
+
+  if (index % 2 === 1) {
+
+    const separator = document.createElement("span");
+
+    if (section.trim() === "———") {
+
+      separator.className = "scene-dash";
+      separator.textContent = "———";
+
+    } else {
+
+      separator.className = "scene-break";
+      separator.textContent = "✦";
+
+    }
+
+    content.appendChild(separator);
+
+  } else {
+
+    content.appendChild(
+      document.createTextNode(section)
+    );
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
