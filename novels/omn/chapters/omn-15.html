@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<title>Chapter 15 — Overflight | OMN | RotaRS</title>
+
+<link rel="stylesheet" href="../../../style.css?v=5">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #211811;
+  color: #e9ddcc;
+  font-family: "Noto Serif TC", serif;
+}
+
+.chapter-main {
+  min-width: 0;
+  padding-top: calc(var(--header-height, 100px) + 40px);
+  padding-bottom: 90px;
+}
+
+/* =========================
+   上方章節導覽
+========================= */
+
+.chapter-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.chapter-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+.chapter-navigation a:hover {
+  color: #fff2df;
+}
+
+.chapter-navigation a:focus-visible {
+  outline: 2px solid #c9b69b;
+  outline-offset: 5px;
+}
+
+/* =========================
+   羊皮紙閱讀區
+========================= */
+
+.chapter-paper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 65px 65px 75px;
+
+  background-color: #c7b49a;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(246,231,208,.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #d3c1a8 0%,
+      #c7b49a 52%,
+      #b8a187 100%
+    );
+
+  border: 1px solid #8c745d;
+
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 35px rgba(84,59,39,.06);
+}
+
+.chapter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(91,65,45,.35);
+  pointer-events: none;
+}
+
+/* =========================
+   章節標題
+========================= */
+
+.chapter-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.chapter-series {
+  margin: 0 0 24px;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.chapter-number {
+  margin: 0 0 12px;
+  color: #725844;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-title {
+  margin: 0;
+  color: #35251c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.chapter-heading-rule {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: rgba(91,65,45,.5);
+}
+
+/* =========================
+   章節標題圖
+========================= */
+
+.chapter-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 55px;
+}
+
+.chapter-image[hidden] {
+  display: none;
+}
+
+.chapter-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* =========================
+   正文
+   保留原稿換行、空格及空行
+========================= */
+
+.chapter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  color: #382a21;
+  font-family: "Noto Serif TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.25;
+  letter-spacing: .5px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   星星場景分隔符號
+========================= */
+
+.scene-break {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   長破折號場景分隔符號
+========================= */
+
+.scene-dash {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  letter-spacing: 3px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   章節結尾
+========================= */
+
+.chapter-ending {
+  margin: 65px auto 0;
+  text-align: center;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   下方章節導覽
+========================= */
+
+.chapter-bottom-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.chapter-bottom-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.chapter-bottom-navigation a:hover {
+  color: #fff2df;
+}
+
+/* =========================
+   留言區
+========================= */
+
+.chapter-comments {
+  margin-top: 55px;
+  padding: 35px 25px;
+  border: 1px solid rgba(201,182,155,.35);
+  background: rgba(0,0,0,.12);
+}
+
+.chapter-comments h2 {
+  margin: 0 0 12px;
+  color: #e9ddcc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.chapter-comments-description {
+  margin: 0 0 25px;
+  color: #c9b69b;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.chapter-comments iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+  background: transparent;
+}
+
+/* =========================
+   iPad
+========================= */
+
+@media (min-width:701px) and (max-width:1100px) {
+
+  .chapter-paper {
+    padding: 55px 40px 65px;
+  }
+
+  .chapter-content {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+}
+
+/* =========================
+   手機
+========================= */
+
+@media (max-width:700px) {
+
+  .chapter-main {
+    padding-top: calc(var(--header-height,100px) + 25px);
+    padding-bottom: 110px;
+  }
+
+  .chapter-navigation a {
+    font-size: 13px;
+  }
+
+  .chapter-paper {
+    padding: 45px 23px 55px;
+  }
+
+  .chapter-paper::before {
+    inset: 8px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 45px;
+  }
+
+  .chapter-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-number {
+    font-size: 16px;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .chapter-image {
+    margin-bottom: 35px;
+  }
+
+  .chapter-content {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+  }
+
+  .scene-break,
+  .scene-dash {
+    margin: 35px auto;
+  }
+
+  .chapter-comments {
+    padding: 25px 12px;
+  }
+
+  .chapter-comments iframe {
+    min-height: 650px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body class="characters-page">
+
+<div class="site">
+
+  <!-- 網站標頭 -->
+
+  <header class="site-header">
+
+    <a href="../../../home.html" class="brand">
+
+      <img
+        src="../../../images/IMG_1497.png"
+        alt="RotaRS Logo"
+        class="brand-logo"
+      >
+
+      <div class="brand-text">
+        <span class="brand-name">RotaRS</span>
+        <span class="brand-subtitle">THE LITERARY ARCHIVE</span>
+      </div>
+
+    </a>
+
+  </header>
+
+  <!-- 側邊導覽 -->
+
+  <aside class="sidebar">
+
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+
+      <a href="../../../home.html" class="nav-link">
+        HOME
+      </a>
+
+      <a href="../../../library.html" class="nav-link">
+        LIBRARY
+      </a>
+
+      <a href="../../../characters.html" class="nav-link">
+        CHARACTERS
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">ROTA SILVER</div>
+
+  </aside>
+
+  <!-- 主要閱讀區 -->
+
+  <main class="main-content chapter-main">
+
+    <nav class="chapter-navigation">
+
+      <a href="../novel-omn.html">
+        ← BACK TO OMN
+      </a>
+
+      <a href="omn-14.html">
+        PREVIOUS · CHAPTER 14
+      </a>
+
+    </nav>
+
+    <article class="chapter-paper">
+
+      <header class="chapter-heading">
+
+        <p class="chapter-series">OMN</p>
+
+        <p class="chapter-number">CHAPTER 15</p>
+
+        <h1 class="chapter-title">Overflight</h1>
+
+        <div
+          class="chapter-heading-rule"
+          aria-hidden="true"
+        ></div>
+
+      </header>
+
+      <!-- =========================
+           標題圖網址放置區
+      ========================= -->
+
+      <div class="chapter-image" id="chapter-image" hidden>
+
+        <img
+          id="chapter-cover"
+          data-src="【在這裡貼上標題圖網址】"
+          alt="Overflight"
+        >
+
+      </div>
+
+      <!-- =========================
+           小說正文開始
+      ========================= -->
+
+      <div class="chapter-content" id="chapter-content"></div>
+
+<script type="text/plain" id="chapter-original">
+所幸接下來的一切都還算順利。公司其他人陸續抵達機場時，整個出境大廳明顯變得熱鬧許多。
+
+艾迪幾乎是一出現在視線裡就讓人無法忽略。他穿著一身剪裁俐落的深色長大衣，脖子上圍著灰黑色羊毛圍巾，手裡還拖著一個尺寸誇張的硬殼行李箱，一邊快步走來，一邊已經開始嫌棄機場燈光把人的氣色照得太差。
+
+「我真的恨冷白光。」這是他坐下後第一句話。
+
+安德爾坐在旁邊低頭滑手機，像早就習慣了。克莉希則比所有人都更早進入工作狀態，連登機前都還在確認維也納那邊最後的活動資料與聯絡名單。
+
+整個團隊終於真正聚齊後，那種「即將出發」的感覺才終於變得明確。後來的流程幾乎像被推著往前走，托運、安檢、護照檢查、貴賓室、登機口。
+
+機場廣播聲不斷重複著不同國家的航班資訊，大片落地窗外則仍是一片灰濛濛的停機坪，飛機起降重新恢復正常後，整個航廈裡原本緊繃的空氣也跟著鬆下來。
+
+真正坐進商務艙時珞塔甚至還有種不太真實的感覺。暖黃色的間接燈光、寬敞到能完全伸直腿的座位、柔軟的毛毯與早已放好的耳機，讓整個空間安靜得幾乎不像飛機。
+
+空服員低聲詢問飲品時，外頭的紐約夜色正一點點沉下來，遠方跑道燈光在濕漉漉的地面上連成一條發亮的線。
+
+飛機起飛時，珞塔靠在窗邊往下看。曼哈頓的燈火在夜色裡逐漸縮小，橋樑、河流、高樓與街區最後慢慢變成一片模糊的光海，最後消失進厚厚雲層裡。
+
+她一直到飛機徹底進入平穩航行後，才終於真正放鬆下來。
+
+商務艙裡的燈光很暗，不少人已經開始休息。有人戴上眼罩，有人打開筆電繼續工作，也有人正低聲和同行的人聊天。
+
+珞塔把椅背往後調了一些，身上蓋著薄毯，耳邊是飛機引擎低低的運轉聲。
+
+她有點累了，從早上的暴雨開始，整整一天幾乎都處於精神緊繃狀態，可真正安靜下來後，腦袋卻又停不住。
+
+維也納。
+
+還有接下來那長達兩週的出差。
+
+她低頭看了一眼手機裡最後停留的紐約時間，接著又切換成維也納，那六小時的時差忽然變得很具體。
+
+另一邊的阿格妮絲則坐在稍微後方的位置，她到現在都還沒完全進入休息狀態。
+
+筆電螢幕的冷光映在她臉上，她正低頭重新確認接下來幾天的行程與品牌名單，偶爾才停下來喝一口香檳或咖啡。
+
+艾迪倒是比所有人都更快適應長途飛行，他甚至已經開始敷起眼膜，並認真研究飛機上的保養品。
+
+飛行途中，空服員送上晚餐。
+
+熱麵包的香氣慢慢散進安靜的機艙裡，窗外則只剩下一片深黑色夜空。
+
+紐約早已遠遠被拋在大西洋另一端。
+
+而飛機仍持續朝歐洲方向前進。
+
+.................................
+  
+長途飛行真正開始後，時間感很快就變得模糊。
+
+商務艙裡的燈光在晚餐後被調暗，只剩下走道兩側一排低低的暖黃色照明。大部分人都慢慢安靜下來，有人已經把座椅完全放平睡著，也有人還戴著耳機看電影，機艙裡只剩下引擎持續低沉運轉的聲音。
+
+珞塔睡得不算好。她本來就不是能在飛機上完全放鬆的人，更何況腦袋裡還塞滿接下來兩週的事情。她中途斷斷續續睡了一陣，又醒來幾次，每次睜開眼時，窗外都還是一片看不見盡頭的黑色。
+
+某次醒來時，整個機艙幾乎都靜了。只剩下遠處空服員壓低聲音交談的聲音，以及偶爾有人翻身時毛毯摩擦座椅的細微聲響。
+
+她低頭看了眼時間，紐約已經是深夜。但飛機航線地圖上的小光點，卻還在大西洋上緩慢移動。她把毛毯往肩上拉高一些，重新靠回椅背。
+
+不知道是不是因為窗外完全沒有光，人在高空裡反而容易失去真實感，像整架飛機變成某種漂浮在時間中間的空間，既不屬於紐約，也還沒真正抵達歐洲。
+
+阿格妮絲倒是比她平靜很多，中途珞塔幾次抬頭時，都還能看見後方那道筆電冷光。直到飛行過了大半夜後，阿格妮絲才終於把筆電闔上，靠著椅背短暫睡了一會。
+
+艾迪則完全是另一個世界。
+
+他不但完整做完飛行保養，甚至還在半夜起來跟空服員多要了一杯氣泡水，順便嫌棄飛機上的乾燥空氣會害皮膚狀態變差。
+
+後來飛機在歐洲中轉，清晨的機場帶著一種與紐約完全不同的氣味。
+
+乾冷、安靜、空氣裡有著淡淡咖啡香。大片玻璃窗外停著不同航空公司的飛機，天空仍然灰濛濛的，晨光像還沒完全醒來。
+
+長途飛行後的疲憊感在轉機時會變得特別明顯，所有人都帶著一點沒睡飽的倦意。
+
+珞塔跟著公司團隊一起拖著隨身行李穿過長長的轉機通道，耳邊不斷是不同語言交錯的廣播聲。
+
+艾迪甚至一邊走還一邊抱怨。「我現在的臉看起來像死了三天」
+
+安德爾低頭滑手機。「你平常也差不多。」
+
+「閉嘴。」
+
+珞塔忍不住笑了，連阿格妮絲原本因為時差而有些疲憊的神情，都終於鬆了一點。
+
+轉往維也納的航班小很多。登機時，外頭天空已經開始慢慢亮起來。
+
+真正飛進奧地利領空時，珞塔剛好醒著。她原本只是想拉開遮光板透口氣，卻在看見窗外景色時微微愣住。
+
+大片雲層下方，是被晨光覆蓋的歐洲土地。河流、森林、整齊得近乎工整的小鎮與道路，全都像縮小模型一樣安靜鋪展開來。
+
+陽光是冷白色的，和紐約那種總帶著灰塵與霧氣的光完全不同。
+
+飛機開始下降時，耳邊傳來輪胎艙打開的低沉聲響。
+
+珞塔低頭往下看，維也納逐漸清晰。大片紅褐色屋頂、古老建築、河道與綠地在晨光裡緩慢展開，城市安靜得像某種電影場景。
+
+而直到飛機輪胎真正碰上跑道的那一刻她才終於有種實感。
+
+她們真的抵達歐洲了。
+✦
+從機場前往市區的路上，珞塔幾乎一直望著窗外。
+
+維也納的天空很乾淨。
+
+不是紐約那種總帶著灰霧與高樓壓迫感的顏色，而是一種偏冷的淡藍色。陽光落在街道與建築外牆上時，甚至會讓人產生某種不太真實的感覺。
+
+車子沿路經過大片古老建築。
+
+奶油色與米白色外牆、雕刻繁複的窗框、深色鐵藝陽台、銅綠色屋頂，以及安靜排列在街道兩側的樹木，整座城市像連呼吸節奏都比紐約慢了一些。
+
+偶爾能看見有人坐在露天咖啡座喝咖啡，也有人抱著花束從石板路另一端經過，甚至連街邊甜點店的櫥窗都漂亮得像藝術品。
+
+珞塔靠著車窗，忍不住輕輕吸了口氣。她忽然能理解為什麼這座城市總被形容得像一場藝術夢境。
+
+維也納有種很奇怪的氣質，優雅、古老、安靜。卻又不像某些歐洲城市那樣帶著拒人於千里之外的距離感。它更像一個知道自己很美，因此從容到近乎慵懶的人，連光線都像經過精心安排。
+
+艾迪一路上幾乎都在拍照，阿格妮絲從頭到尾都還在滑手機確認接下來的活動項目與名單，而珞塔則是真的有種快被這座城市迷住的感覺。
+
+直到她們抵達旅館，那種被維也納氣息包圍的微醺感，才在櫃檯發下房卡的瞬間，被現實直接拉回來。
+
+「等等。」
+
+珞塔低頭看著房卡套上的名字。
+
+「我跟克莉希同房？」
+
+旁邊的克莉希幾乎也在同時皺起眉，她顯然完全沒料到這安排。
+
+櫃檯前短暫安靜了幾秒。
+
+最後還是公司這邊負責安排住宿的人有些無奈地解釋，這次維也納藝術季期間房間實在太難訂，再加上專欄部本來就不是公司裡預算最高的部門，所以這次不少人都是兩人一間。
+
+甚至其他組也有類似情況，能住進這種等級的旅館，已經算很不錯了。
+
+至於臨時再追加房間——幾乎不可能。
+
+結果當然沒有改變，珞塔和克莉希必須同住兩週。兩人站在大廳裡沉默了幾秒，最後誰也沒再多說什麼，只能各自推著自己的行李，一前一後往電梯方向走去。
+
+旅館本身漂亮得幾乎像電影場景。
+
+深紅色地毯、金色雕花扶手、挑高水晶燈與帶著年代感的長廊，空氣裡還有很淡的木質香氣。
+
+電梯緩緩上升時，珞塔甚至還能從鏡面反射裡看見自己原本那點興奮感正一點點消失。
+
+房間也很漂亮，大得不像一般商務旅館。
+
+大片落地窗外能直接看見維也納老城區的屋頂與遠處教堂尖塔，午後陽光灑進來時，整個空間像某種歐洲電影裡才會出現的高級套房。
+
+可問題是克莉希也站在這裡，她正把自己的行李箱放到另一側床邊，神情明顯稱不上愉快。
+
+珞塔站在門口，看著這間漂亮得近乎完美的房間，心情卻怎麼樣也輕鬆不起來。
+
+房間裡安靜得有些過頭。
+
+只有行李箱輪子偶爾滑過地毯的聲音、拉鍊被拉開的摩擦聲，以及窗外遠遠傳來的城市聲響。
+
+珞塔蹲在自己的行李箱旁，把摺好的衣服一件件掛進衣櫃裡。
+
+另一邊的克莉希則坐在床尾整理化妝包與文件，從進房到現在，兩人幾乎沒真正說過話。
+
+其實她們從來沒有正式撕破臉，甚至表面上，還算得上是「正常同事」。
+
+但有些東西根本不需要說出口，尤其是眼神。
+
+珞塔一直都很相信自己的直覺，而克莉希對她的敵意，幾乎是顯性的。
+
+從幾次部門會議開始，她就已經察覺到了。那種在發言時被盯著的感覺、自己被點名進入 名單後，克莉希瞬間沉下去的表情，還有某些安靜得太刻意的停頓。
+
+珞塔其實不太喜歡這種感覺，因為她從來不是會主動跟人爭什麼的人。可有時候，即使妳什麼都沒做，也還是會莫名成為別人的眼中釘。
+
+她低頭把最後一件外套掛好時，手機忽然震了一下。
+
+是阿格妮絲。
+
+——還好嗎？
+
+下一句很快又跳出來。
+
+——妳住哪間？
+
+珞塔低頭回了房號。
+
+訊息打到一半時，她其實停頓了一下。
+
+最後才補上一句。
+
+——還好
+
+但她自己都知道，那個「還好」有點勉強，阿格妮絲幾乎是立刻已讀。
+
+過沒多久，新訊息又跳了出來。
+
+——如果真的不行，妳可以來跟我擠
+
+珞塔盯著那行字看了好幾秒，她真的有一瞬間很想直接把行李箱重新關起來。
+
+然後上樓，去阿格妮絲房間。
+
+哪怕只是兩個人一起窩在地毯上聊天、抱怨公司、喝點酒，都比現在這種氣氛舒服太多。尤其克莉希現在還坐在另一邊床上安靜保養，整個房間裡瀰漫著一種很難放鬆的空氣。
+
+可珞塔最後還是慢慢把手機放回腿上。
+
+她很清楚自己不能那樣做，至少現在不行。
+
+她本來就一直隱隱認為自己這次能進入選名單，多多少少和阿格妮絲有關。
+
+但只要別人開始那樣認為，很多事情就會變質。而如果她現在還直接跑去跟阿格妮絲住，那看起來實在太像某種被照顧、被偏袒的小圈子。
+
+太幼稚，也太不得體，那不是她想成為的樣子。
+
+珞塔低頭看著手機螢幕，最後還是慢慢回覆。
+
+——沒事啦
+
+——我可以的
+
+送出訊息後，她輕輕吐了口氣。然後重新低下頭，繼續整理那箱怎麼樣都還沒收完的衣服。
+ ✦
+阿格妮絲剛洗完澡，頭髮還半濕地披在肩上。她坐在房間沙發裡，一邊慢慢擦著保養品，一邊低頭滑開手機時，剛好看見吉姆傳來的新訊息。
+
+「Guten Morgen, gute Freundin.」
+
+幾乎是在她更新完限時動態後沒多久。
+
+而那句德語問候後面，還故意加上了「我的朋友」。
+
+阿格妮絲看著那行字安靜了兩秒，接著忍不住低頭笑了。她當然知道吉姆是在故意抓她先前那句「朋友」，而且顯然記得很清楚。
+
+房間裡很安靜。長途飛行後留下的疲憊感還壓在肩頸與四肢上，浴室裡則殘留著剛洗完澡的熱氣。大片落地窗外是維也納偏冷的白日天光，陽光落在對面那些奶油色建築與深色屋頂上，整座城市安靜得像幅畫。
+
+阿格妮絲低頭回覆。
+
+——現在紐約不是半夜嗎？
+
+訊息很快便已讀。
+
+——還在整理公事
+
+——還沒睡
+
+她靠進沙發裡，長長吐了口氣。
+
+從紐約一路飛到維也納後，人的身體很難立刻適應時間。她現在明明累得要命，精神卻還卡在一種不上不下的狀態。
+
+手機再次震動。
+
+——那裡風景如何？
+
+阿格妮絲抬起眼，她起身走向陽台。
+
+白天的維也納和紐約完全不同。空氣乾淨得近乎透明，街道安靜，遠處教堂尖塔與古老建築被陽光照得很亮，偶爾有電車慢慢經過街道，連聲音都顯得很輕。
+
+她靠著陽台欄杆，隨手拍了一張外面的景色傳給吉姆。
+
+不到半分鐘，訊息便跳了回來。
+
+——真美
+
+下一句緊接著出現。
+
+——真希望我也能去
+
+阿格妮絲低頭看著那行字。陽光落在她半濕的髮尾與肩膀上，房間裡很安靜，只有遠處城市隱約的聲音慢慢傳進來。
+
+她重新走回沙發坐下，把手機放到腿上。
+
+而她也確實有那麼一瞬間。
+
+很短暫的一瞬間。
+
+希望吉姆現在真的能出現在自己眼前。
+</script>
+
+      <!-- =========================
+           小說正文結束
+      ========================= -->
+
+      <div class="chapter-ending">
+        END OF CHAPTER 15
+      </div>
+
+    </article>
+
+    <!-- 上一章與返回目錄 -->
+
+    <nav class="chapter-bottom-navigation">
+
+      <a href="omn-14.html">
+        ← PREVIOUS · CHAPTER 14
+      </a>
+
+      <a href="../novel-omn.html">
+        BACK TO OMN →
+      </a>
+
+    </nav>
+
+    <!-- 留言區 -->
+
+    <section class="chapter-comments">
+
+      <h2>Readers' Notes</h2>
+
+      <p class="chapter-comments-description">
+        Leave your thoughts within the archive.
+      </p>
+
+      <iframe
+        src="https://script.google.com/macros/s/AKfycbzBm39IqxbCQGk3Th2T6lR0eBxl9tFafBmEsKtnKP5paCqUdiP7wb1mpLK53hRLxWLw/exec?chapter=omn-15"
+        title="OMN Chapter 15 Comments"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- =========================
+     標題圖自動顯示
+========================= -->
+
+<script>
+
+const chapterCover = document.getElementById("chapter-cover");
+const chapterImage = document.getElementById("chapter-image");
+
+const imageUrl = chapterCover.dataset.src.trim();
+
+if (
+  imageUrl &&
+  !imageUrl.startsWith("【")
+) {
+
+  chapterCover.addEventListener("load", () => {
+    chapterImage.hidden = false;
+  });
+
+  chapterCover.addEventListener("error", () => {
+    chapterImage.hidden = true;
+  });
+
+  chapterCover.src = imageUrl;
+
+}
+
+</script>
+
+<!-- =========================
+     原稿呈現
+     自動保留文字排版
+     自動置中場景分隔符號
+========================= -->
+
+<script>
+
+const original = document
+  .getElementById("chapter-original")
+  .textContent
+  .replace(/^\n/, "")
+  .replace(/\n$/, "");
+
+const content = document
+  .getElementById("chapter-content");
+
+const sections = original.split(
+  /^([ \t]*✦[ \t]*|[ \t]*———[ \t]*|\(加一個符號）)$/m
+);
+
+sections.forEach((section, index) => {
+
+  if (index % 2 === 1) {
+
+    const separator = document.createElement("span");
+
+    if (section.trim() === "———") {
+
+      separator.className = "scene-dash";
+      separator.textContent = "———";
+
+    } else {
+
+      separator.className = "scene-break";
+      separator.textContent = "✦";
+
+    }
+
+    content.appendChild(separator);
+
+  } else {
+
+    content.appendChild(
+      document.createTextNode(section)
+    );
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
