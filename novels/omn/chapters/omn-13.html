@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<title>Chapter 13 — Masquerade | OMN | RotaRS</title>
+
+<link rel="stylesheet" href="../../../style.css?v=5">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #211811;
+  color: #e9ddcc;
+  font-family: "Noto Serif TC", serif;
+}
+
+.chapter-main {
+  min-width: 0;
+  padding-top: calc(var(--header-height, 100px) + 40px);
+  padding-bottom: 90px;
+}
+
+/* =========================
+   上方章節導覽
+========================= */
+
+.chapter-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.chapter-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+.chapter-navigation a:hover {
+  color: #fff2df;
+}
+
+.chapter-navigation a:focus-visible {
+  outline: 2px solid #c9b69b;
+  outline-offset: 5px;
+}
+
+/* =========================
+   羊皮紙閱讀區
+========================= */
+
+.chapter-paper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 65px 65px 75px;
+
+  background-color: #c7b49a;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(246,231,208,.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #d3c1a8 0%,
+      #c7b49a 52%,
+      #b8a187 100%
+    );
+
+  border: 1px solid #8c745d;
+
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 35px rgba(84,59,39,.06);
+}
+
+.chapter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(91,65,45,.35);
+  pointer-events: none;
+}
+
+/* =========================
+   章節標題
+========================= */
+
+.chapter-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.chapter-series {
+  margin: 0 0 24px;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.chapter-number {
+  margin: 0 0 12px;
+  color: #725844;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-title {
+  margin: 0;
+  color: #35251c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.chapter-heading-rule {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: rgba(91,65,45,.5);
+}
+
+/* =========================
+   章節標題圖
+========================= */
+
+.chapter-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 55px;
+}
+
+.chapter-image[hidden] {
+  display: none;
+}
+
+.chapter-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* =========================
+   正文
+   保留原稿換行、空格及空行
+========================= */
+
+.chapter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  color: #382a21;
+  font-family: "Noto Serif TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.25;
+  letter-spacing: .5px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   星星場景分隔符號
+========================= */
+
+.scene-break {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   長破折號場景分隔符號
+========================= */
+
+.scene-dash {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  letter-spacing: 3px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   章節結尾
+========================= */
+
+.chapter-ending {
+  margin: 65px auto 0;
+  text-align: center;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   下方章節導覽
+========================= */
+
+.chapter-bottom-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.chapter-bottom-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.chapter-bottom-navigation a:hover {
+  color: #fff2df;
+}
+
+/* =========================
+   留言區
+========================= */
+
+.chapter-comments {
+  margin-top: 55px;
+  padding: 35px 25px;
+  border: 1px solid rgba(201,182,155,.35);
+  background: rgba(0,0,0,.12);
+}
+
+.chapter-comments h2 {
+  margin: 0 0 12px;
+  color: #e9ddcc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.chapter-comments-description {
+  margin: 0 0 25px;
+  color: #c9b69b;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.chapter-comments iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+  background: transparent;
+}
+
+/* =========================
+   iPad
+========================= */
+
+@media (min-width:701px) and (max-width:1100px) {
+
+  .chapter-paper {
+    padding: 55px 40px 65px;
+  }
+
+  .chapter-content {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+}
+
+/* =========================
+   手機
+========================= */
+
+@media (max-width:700px) {
+
+  .chapter-main {
+    padding-top: calc(var(--header-height,100px) + 25px);
+    padding-bottom: 110px;
+  }
+
+  .chapter-navigation a {
+    font-size: 13px;
+  }
+
+  .chapter-paper {
+    padding: 45px 23px 55px;
+  }
+
+  .chapter-paper::before {
+    inset: 8px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 45px;
+  }
+
+  .chapter-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-number {
+    font-size: 16px;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .chapter-image {
+    margin-bottom: 35px;
+  }
+
+  .chapter-content {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+  }
+
+  .scene-break,
+  .scene-dash {
+    margin: 35px auto;
+  }
+
+  .chapter-comments {
+    padding: 25px 12px;
+  }
+
+  .chapter-comments iframe {
+    min-height: 650px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body class="characters-page">
+
+<div class="site">
+
+  <!-- 網站標頭 -->
+
+  <header class="site-header">
+
+    <a href="../../../home.html" class="brand">
+
+      <img
+        src="../../../images/IMG_1497.png"
+        alt="RotaRS Logo"
+        class="brand-logo"
+      >
+
+      <div class="brand-text">
+        <span class="brand-name">RotaRS</span>
+        <span class="brand-subtitle">THE LITERARY ARCHIVE</span>
+      </div>
+
+    </a>
+
+  </header>
+
+  <!-- 側邊導覽 -->
+
+  <aside class="sidebar">
+
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+
+      <a href="../../../home.html" class="nav-link">
+        HOME
+      </a>
+
+      <a href="../../../library.html" class="nav-link">
+        LIBRARY
+      </a>
+
+      <a href="../../../characters.html" class="nav-link">
+        CHARACTERS
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">ROTA SILVER</div>
+
+  </aside>
+
+  <!-- 主要閱讀區 -->
+
+  <main class="main-content chapter-main">
+
+    <nav class="chapter-navigation">
+
+      <a href="../novel-omn.html">
+        ← BACK TO OMN
+      </a>
+
+      <a href="omn-12.html">
+        PREVIOUS · CHAPTER 12
+      </a>
+
+    </nav>
+
+    <article class="chapter-paper">
+
+      <header class="chapter-heading">
+
+        <p class="chapter-series">OMN</p>
+
+        <p class="chapter-number">CHAPTER 13</p>
+
+        <h1 class="chapter-title">Masquerade</h1>
+
+        <div
+          class="chapter-heading-rule"
+          aria-hidden="true"
+        ></div>
+
+      </header>
+
+      <!-- =========================
+           標題圖網址放置區
+      ========================= -->
+
+      <div class="chapter-image" id="chapter-image" hidden>
+
+        <img
+          id="chapter-cover"
+          data-src="【在這裡貼上標題圖網址】"
+          alt="Masquerade"
+        >
+
+      </div>
+
+      <!-- =========================
+           小說正文開始
+      ========================= -->
+
+      <div class="chapter-content" id="chapter-content"></div>
+
+<script type="text/plain" id="chapter-original">
+冬天正在慢慢退場。
+
+紐約街道兩旁那些原本乾枯發黑的樹枝，開始冒出很淡的新綠色。氣溫也終於不像前幾個月那樣刺骨，午後的風裡多了一點柔軟潮濕的暖意，甚至偶爾還能看見有人提早換上薄外套與薄襯衫。
+
+整座城市像從漫長冬眠裡重新醒過來。
+
+而對《AURELINE》這種人文與時尚期刊品牌而言—————春天，也代表真正忙碌的開始。
+
+這是整個產業最瘋狂的季節之一，時尚品牌開始準備春夏發表，藝廊與畫展集中開幕，劇場圈進入新一輪演出檔期。
+
+慈善晚宴、藝術酒會、設計論壇、文化交流活動，幾乎像被壓縮進同一段時間裡同時爆炸。
+
+所有人都想被看見，所有人都想搶到話題與流量。
+
+而像《AURELINE》這種擁有高度曝光與社群影響力的平台，自然也成了各領域爭相合作的目標。
+
+於是最近整間公司幾乎沒有真正安靜過。電話聲、鍵盤聲、咖啡機運作聲與開會討論聲混在一起，連空氣裡都像帶著長時間加班後微微發燙的氣味。
+
+珞塔抱著筆電與文件走進辦公室時，甚至還沒真正坐下就已經聽見不同組別正在為採訪與版面互相拉扯。
+
+「那個品牌原本是我們這組先接洽的。」
+「可是對方現在希望影音部一起合作——」
+「影音部上週已經拿走兩個首頁版位了！」
+
+每個人都忙得像快炸開，偏偏還得維持得體與漂亮。
+
+珞塔一邊整理桌面，一邊低頭回著訊息。
+
+手機最上方還停著昨天晚上菲爾傳來的照片。病房裡的蒂利安正滿臉不爽地抱著抱枕，而菲爾則在旁邊替她削蘋果。
+
+珞塔光想到那畫面就忍不住笑了一下。
+
+蒂利安目前還在家休養。醫生要求她至少暫時不能亂跑，於是菲爾幾乎直接進入二十四小時看護模式。
+
+昨天晚上甚至還在群組裡傳訊息，「她剛剛想自己下床拿水。」後面附上一個快崩潰的表情符號。
+
+而蒂利安則立刻回覆，「因為他連我上廁所都想跟！」整個群組瞬間笑成一團。
+
+想到這裡，珞塔嘴角還沒完全壓下去，辦公室另一頭忽然傳來一陣騷動。
+
+艾迪抱著平板一路踩著快步走進來。
+
+「各位——」他的聲音幾乎瞬間吸引半層樓注意。
+
+今天的艾迪穿著奶油白西裝外套，頭髮也明顯整理過，看起來像下一秒就要直接去參加派對。
+
+他揚起手裡的平板，語氣興奮得幾乎藏不住。
+
+「今年 B.S.Masquerade 的名單出來了。」
+
+下一秒，整個辦公區幾乎同時抬起頭。
+
+「我看看專欄部今年有誰。」艾迪低頭滑著平板，語氣裡帶著明顯興奮感。
+
+整個辦公區也很快安靜下來，所有人都知道 B.S.Masquerade 是什麼等級的活動。
+
+紐約春季社交圈裡最難拿到邀請函的面具舞會之一。
+
+時尚設計師、畫廊經營者、電影投資人、劇場圈、藝術基金會、高端品牌與各界名流都會出席。更重要的是，那裡永遠會誕生下一季的合作、人脈與話題。
+
+而《AURELINE》專欄部往年只有ㄧ到兩個名額。能被選上，某種程度上也代表專欄撰寫的成績受到主編和董事會肯定。
+
+艾迪一邊看著名單，一邊輕輕挑眉。
+
+「第一個……」他故意拖長語氣。
+
+「克莉希。」
+
+辦公區立刻傳來一陣掌聲與歡呼，克莉希甚至直接開心地叫了一聲。
+
+她立刻站起來抱住旁邊同事，臉上的得意幾乎藏不住。畢竟她為了這個名額努力很久了，而且去年她就差一點被選上。
+
+艾迪低頭繼續滑著名單。
+
+「接下來是……」空氣又安靜了，幾乎所有人都在等第二個名字。
+
+「安德爾。」
+
+另一頭立刻傳來幾聲低沉的歡呼與鼓掌。
+
+安德爾則很帥氣地抬手致意，甚至還故意朝旁邊比了個「低調低調」的手勢，引來一陣笑聲。
+
+珞塔也跟著輕輕鼓掌，她其實真的有點羨慕。因為像這種等級的活動，對寫專欄的人來說幾乎是寶藏。
+
+光是能和那些人自然接觸，就已經能挖出很多故事與素材。更別說那種場合本身，就是一篇文章。
+
+珞塔正低頭笑自己多奢望，準備繼續整理桌上的資料。
+
+結果艾迪卻忽然皺了下眉。「等等。」他重新看了一眼平板，所有人又重新安靜下來。
+
+接著艾迪微微睜大眼開口道，「珞塔。」
+
+整個辦公區安靜了半秒。
+
+珞塔自己也愣住了，她甚至懷疑自己是不是聽錯。「……什麼？」
+
+艾迪直接把平板轉向她。「真的是妳。」
+
+珞塔睜大眼睛，她看著螢幕上的名字，整個人甚至還沒反應過來。
+
+而周圍同事已經開始陸續朝她道賀。
+
+「天啊，恭喜！」
+「第三個名額欸！」
+「妳最近那篇畫展專欄真的很強。」
+
+珞塔被一堆聲音包圍著，腦袋甚至還有點空白。她完全沒想過自己會在名單上，更沒想過公司居然會為她多開一個名額。
+
+而就在大家都笑著祝賀她的時候——
+
+珞塔也忽然感覺到一道視線，她下意識轉過頭，不遠處的克莉希正站在人群另一側看著她。
+
+臉上雖然還維持著笑容，可那雙眼睛裡的情緒，卻比以往更加明顯。
+
+那已經不是單純的競爭感了，而是一種壓不住的敵意。
+✦
+中午的茶水間難得安靜，大部分人都還卡在會議裡，咖啡機也終於停止運轉，只剩冰箱低低的運作聲與窗外隱約傳來的紐約車流聲。
+
+珞塔站在流理台前，手裡拿著剛泡好的咖啡，可她其實已經發呆很久了。
+
+玻璃窗外的陽光很好，甚至能看見遠處高樓玻璃反射出的淡金色光線，但她腦子裡卻始終繞著早上的事情打轉。
+
+B.S.Masquerade。
+
+她到現在還有點不真實感，尤其是那個「第三個名額」。
+
+她怎麼想都想不透，因為照理說，公司每年固定就頂多兩個專欄部名額，那這次為什麼偏偏會多她一個？
+
+珞塔低頭攪著咖啡，腦子裡開始浮現阿格妮絲。
+
+或許……是因為她？
+
+阿格妮絲身為行銷公關主管，本來就一定會出席這種等級的場合。說不定她手上其實有額外名額，或者能向上面爭取帶人？
+
+這好像是目前唯一合理的解釋。
+
+可也正因為這樣，珞塔反而開始有壓力，如果真的是因為阿格妮絲，那她是不是其實還不夠格？
+
+而克莉希今天早上的眼神，也一直停留在她腦海裡，那種帶著敵意與不甘的視線，讓她從早上到現在都沒辦法真正放鬆。
+
+以至於茶水間門被推開時，她甚至完全沒發現。
+
+「嘿，姊妹。」
+
+「啪—」一聲清脆響指忽然在眼前響起。
+
+珞塔猛地回神。艾迪正站在她面前，一手插著腰，另一手還停在半空中。「終於回魂了？」
+
+珞塔這才有點不好意思地笑了一下。「抱歉。」
+
+艾迪眯起眼打量她。
+
+「妳從剛剛開始就一臉在思考人生。」他走到咖啡機旁邊替自己拿杯子。
+
+「怎麼？已經開始煩惱要穿什麼去參加舞會了？」他語氣甚至還帶著明顯興奮，像已經開始在腦中替所有人搭造型。
+
+珞塔原本想解釋，可她張了張口後，卻忽然不知道該怎麼說。她總不能直接講自己其實正在懷疑這個名額是不是因為被特別照顧才拿到的。
+
+那聽起來太掃興了。
+
+最後，她索性順著艾迪的話輕輕笑了。
+
+「……有一點吧。」
+
+艾迪立刻露出「我就知道」的表情，他靠著流理台，雙手環胸。
+
+「很好。至少妳已經知道那不是普通宴會。」
+
+珞塔抬頭看向他，艾迪則意味深長地挑了下眉。「B.S.Masquerade 最可怕的從來不是場合本身。」
+
+他慢慢喝了口咖啡。
+
+「那裡所有人，都會拼命想讓自己成為最讓人記住的那個。」
+
+「不過別擔心，妳有我。」
+
+艾迪忽然很得意地抬起下巴，甚至還張開雙手做了一個像在展示自己的動作，整個人看起來浮誇得像剛從時尚伸展台走下來。
+
+珞塔被他逗得忍不住笑了一下。
+
+而艾迪則完全進入了某種工作模式。「妳知道嗎，從我看到名單那一刻開始，我腦子裡就已經在替妳們想造型了。」他一邊說，一邊靠在流理台旁上下打量她，「畢竟妳們可是代表《AURELINE》出席。」
+
+他語氣越來越認真。「穿得漂亮根本不夠，要驚艷全場。」
+
+珞塔原本只是有點壓力，現在被他這麼一說反而更不知所措了。她抱著咖啡站在原地，睜著眼安靜看著艾迪越講越投入，甚至開始用手比劃禮服輪廓與髮型線條。
+
+「等等……」她終於忍不住開口，「真的有必要嗎？」
+
+艾迪立刻露出不可置信的表情。「聽聽看妳在說什麼？」
+
+他回答得毫不猶豫。「妳知道那場舞會有多少攝影師嗎？妳知道去年有個女明星因為穿錯主題，被時尚版面笑了整整一個禮拜嗎？」
+
+珞塔瞬間安靜。
+
+艾迪非常滿意她終於意識到事情嚴重性的模樣，隨即又重新恢復那種充滿熱情的狀態。
+
+「所以，今天下班妳留下來。」
+
+珞塔愣了一下。「留下來做什麼？」
+
+「量身啊。」艾迪語氣理所當然得像早就安排好了。
+
+「我要先確認妳適合的剪裁、肩線還有禮服比例。」他一邊說，一邊又仔細看了她幾眼，「妳本來條件就很好，但不同版型差很多。有些人穿魚尾像女神，有些人穿了像快不能呼吸。」
+
+珞塔被他一本正經的形容弄得有點想笑。
+
+可艾迪本人卻非常投入。
+
+「而且還有面具。」他忽然又低頭開始滑手機，「喔不行，面具更重要。妳的氣質很容易做得太溫柔，這樣在那種場合會被吃掉。」
+
+珞塔原本還想說些什麼，最後卻發現自己根本插不上話。艾迪已經完全沉浸在造型靈感裡了。
+
+而她就這樣莫名其妙地，被安排好了下班後的行程。
+
+「……好吧。」，她最後還是無奈地點頭。
+
+艾迪立刻露出滿意的笑容，甚至還伸手拍了拍她肩膀。
+
+「相信我。」，他看著珞塔，語氣自信得近乎篤定。「我會讓妳發光的。」
+✦
+阿格妮絲花了整整一個上午坐在會議室裡。
+
+準確來說，是花了一整個上午聽行銷總監講一些屁話。
+
+投影幕上的簡報已經換到第不知道幾頁，而那位中年男人仍然用著一種彷彿自己正在改變媒體產業未來的語氣，滔滔不絕地分析「社群流量操作」。
+
+阿格妮絲坐在位置上，表情始終維持得體，但她其實已經快放空了。
+
+因為對方嘴裡那些東西，很多甚至是三年前就被淘汰的觀念。
+
+「現在年輕人就是喜歡這種轉發抽獎。」
+「只要曝光夠高，自然就會帶來品牌轉換率。」
+「我們接下來可以增加一些比較 viral 的內容。」
+
+阿格妮絲安靜聽著，指尖輕輕轉著筆。
+
+她甚至忍不住開始想，那個男人是不是以為按個轉發鍵，就真的能幫公司換來流量與討論度。
+
+更荒謬的是——
+
+當對方拿起手機示範時，阿格妮絲甚至認出那還是幾年前的舊款手機。
+
+她敢肯定，那傢伙根本連短影音演算法是怎麼運作的都不知道。
+
+可偏偏整間會議室裡，還是有人得配合點頭。
+
+因為他是總監。
+
+等會議終於結束時，外面的午餐時間都快過了。阿格妮絲抱著資料夾回到自己辦公室，甚至覺得耳邊還殘留著剛剛那些廢話。
+
+她把高跟鞋稍微踢鬆一點，靠進椅背裡，閉上眼輕輕吐出一口氣，整個辦公室終於安靜下來。
+
+她原本打算讓自己稍微放空幾分鐘。
+
+但下一秒，辦公室門口便出現一道熟悉身影。
+
+艾迪抱著平板站在那裡，漂亮精緻的臉上帶著某種明顯過於興奮的表情。阿格妮絲甚至還沒開口，就已經有種不太好的預感。
+
+果然。
+
+艾迪敲了敲門框。「親愛的。」
+
+「妳今晚有空嗎？」他笑得非常燦爛。
+
+「要做什麼？」
+
+阿格妮絲靠在椅背上，連聲音都帶著剛開完會後的疲憊感。她現在的大腦幾乎已經沒有多餘力氣去思考自己到底有沒有空了。
+
+艾迪則很自然地走進辦公室，順手把門輕輕關上。
+
+「公司的首席造型師——」
+
+他故意停頓了一下，甚至還抬手整理了一下根本沒亂掉的頭髮。
+
+「決定親自幫妳量身，準備參加宴會的造型。」
+
+阿格妮絲抬起眼看他。
+
+艾迪立刻補上一句，「沒錯，就是我。」那語氣得意得像剛拿到奧斯卡。
+
+阿格妮絲終於忍不住低低笑了一聲，她抬手揉了揉眉心。「你今天到底已經找多少人了？」
+
+「目前最重要的是妳跟珞塔。」艾迪理所當然地回答。
+
+接著又立刻補充，「而且妳們兩個風格完全不一樣，我現在腦子超忙。」
+
+阿格妮絲看著他那副已經完全進入時尚戰備狀態的模樣，忽然覺得自己好像連拒絕都很浪費力氣。
+
+更何況她其實也真的懶得自己想。
+
+她太清楚 B.S.Masquerade 是什麼場合了。與其浪費時間煩惱那些細節，不如直接交給艾迪，至少他在美感這方面，確實厲害得讓人沒話說。
+
+於是阿格妮絲最後只是靠著椅背，很輕地笑了一下，那笑容裡甚至有點「算了隨你吧」的放棄感。
+
+「好。」她答應得很乾脆。「交給你。」
+
+艾迪眼睛瞬間亮了。
+
+「完美。」他甚至開心得原地轉了半圈。
+
+他雙手撐在她辦公桌前，非常有自信地看著她。
+
+「包在我身上。」
+
+.................................
+
+過了下班時間後的公司終於慢慢安靜下來。
+
+原本白天此起彼落的電話聲、鍵盤敲擊聲與討論聲幾乎都消失了，只剩零星幾區還亮著燈。大片辦公區在夜晚顯得空曠許多，落地窗外則是曼哈頓逐漸亮起的夜景。
+
+阿格妮絲搭電梯上樓時，甚至還能感覺到整棟樓終於從白天那種緊繃狀態裡稍微鬆了一口氣。
+
+時尚部門的燈倒是還亮著，而且亮得很誇張。
+
+阿格妮絲才剛走近，就已經聽見艾迪辦公室裡傳來他的聲音。
+
+「肩線不要縮！」
+「放鬆一點，親愛的！」
+
+阿格妮絲推開半掩的玻璃門時，眼前畫面讓她差點笑出來。
+
+珞塔正站在辦公室中央。
+
+她被艾迪安排站在一個小平台上，身體挺得直直的，雙手還很乖地平舉著，整個人像某種正在被高級訂製的模特兒。
+
+而她一看見阿格妮絲出現，立刻投來一個極度無助的眼神。
+
+那眼神幾乎像在說：救我。
+
+阿格妮絲忍不住偏過頭笑了。
+
+而艾迪則完全沉浸在自己的世界裡。
+
+他今天甚至還換了一副細框眼鏡，肩膀掛著布尺，手裡拿著筆，一旁桌上還攤著一本已經寫滿尺寸與草稿的筆記本。
+
+整個人看起來像某種進入戰鬥模式的高級訂製設計師。
+
+「下一位美女請稍等。」他頭也不抬地開口「待會輪到妳。」
+
+阿格妮絲雙手抱胸靠在門邊。「你到底在幹嘛？」
+
+「藝術。」艾迪回答得毫不猶豫。
+
+接著他蹲下身重新確認珞塔腰線比例，一邊低聲碎念，珞塔低頭看著他，整個人已經僵硬到不知道該把視線放哪裡。
+
+尤其艾迪量尺寸時又專業得非常徹底。肩寬、腰線、背部比例、腿長，甚至連頸線與鎖骨角度都要記錄。
+
+這讓珞塔產生一種很奇妙的感覺，明明身上衣服穿得好好的，卻有種比裸體還赤裸的羞恥感。
+
+偏偏艾迪本人完全沒有那種意識，他只是皺著眉退後幾步，像在審視什麼。
+
+「珞塔。」
+「嗯？」
+「妳知道妳其實很適合開高衩嗎？」
+
+珞塔瞬間睜大眼。「什麼？！」
+
+阿格妮絲終於忍不住笑出了聲。
+
+而艾迪則已經低頭開始飛快在筆記本上畫草圖，嘴裡還不停喃喃自語
+
+「不對……也有可能做露背……」
+「天啊，我現在靈感太多了。」
+
+————-
+
+接下來的一個多小時裡，珞塔和阿格妮絲幾乎被艾迪徹底「檢查」了一輪。
+
+從肩線、腰身、裙擺比例，到布料垂墜感與面具風格，艾迪像完全進入某種瘋狂創作狀態，嘴裡還不停冒出各種她們根本聽不懂的專業詞彙。
+
+「不行，這種剪裁會太無聊。」
+「不能被做得太乖。」
+「胸口再低一些……」
+「等等，我突然想到絲絨——」
+
+等終於量完最後一組尺寸時，珞塔幾乎是第一時間把手放下來，長長鬆了一口氣。
+
+「我先說。」
+
+珞塔一邊整理被折騰亂的頭髮，一邊非常認真地看著艾迪。「我絕對不要看見你那本筆記本裡寫了什麼有關我的數字。」
+
+她甚至再重複一句，「絕對不要。」
+
+艾迪正低頭快速整理剛剛紀錄的尺寸，聞言立刻發出一聲不可思議的笑。
+
+「拜託，那可是高級機密。」
+「而且妳的比例很好欸，妳到底在害羞什麼？」
+
+「少來。」珞塔耳根甚至還有點紅。
+
+旁邊的阿格妮絲則已經重新穿上剛剛為了量身而脫下的大衣外套。
+
+她靠在桌邊整理袖口，表情倒是比珞塔從容很多。「我只有一個請求。」
+
+艾迪抬起頭，阿格妮絲語氣很平靜。
+
+「不要太緊。」她淡淡看了艾迪一眼。「不然我沒辦法好好做公關工作。」
+
+艾迪先是一愣，接著立刻對她們兩人翻了個極其誇張的白眼。
+
+「好大的膽子。」他把布尺往肩上一甩。「竟然敢質疑我的實力？」
+
+珞塔終於忍不住笑了出來。
+
+而艾迪則已經開始不耐煩地揮手趕人。
+
+「好了好了。」
+「吵死了。」
+「妳們快點出去。」
+
+嘴上雖然嫌棄得不行，但那語氣其實已經是任務完成後的滿足感。他的桌上攤滿草稿、布料樣本與剛剛量好的數據。
+
+而玻璃窗外的紐約夜景也早已徹底亮起。
+
+珞塔和阿格妮絲最後笑著向艾迪道別。
+
+「晚安，首席造型師。」
+「謝謝你啦。」
+
+艾迪頭也不抬地揮了揮手，於是兩人就這樣一起走出工作室。
+
+高跟鞋踩在夜晚安靜的辦公樓層裡，聲音輕輕迴盪著，而遠處曼哈頓的燈火則安靜亮在落地窗之外。
+
+電梯門在她們面前緩緩關上，狹小空間裡終於安靜下來後，兩人幾乎同時鬆了一口氣。
+
+珞塔甚至還低頭揉了揉自己的肩膀。「我現在終於懂那些女明星為什麼走紅毯前會崩潰了。」
+
+阿格妮絲靠著電梯牆面輕輕笑了。「艾迪已經算溫柔了。」
+
+珞塔光想像就覺得頭痛。
+
+電梯數字慢慢往下跳。快到一樓時，珞塔忽然轉過頭，「一起吃晚餐？」
+
+阿格妮絲微微一愣，她低頭看了一眼時間。
+
+其實還不算太晚，而且今天一整天下來，她根本沒好好吃過東西。會議、工作、艾迪的量身地獄，全部擠在一起後，她現在才後知後覺感覺到餓。
+
+「好啊。」
+
+電梯門打開時，夜晚的大廳燈光柔柔亮著。
+
+兩人一起慢慢往外走，阿格妮絲一邊把手機放回包包裡，一邊很隨意地開口
+
+「老地方？」
+✦
+她們來到了那間熟悉的餐酒館。
+
+店面不大，藏在幾條街之外的舊街區裡，木製招牌因為年份有些斑駁，暖黃色燈光則透過玻璃窗安靜灑進夜晚街道。
+
+這裡是她們三個很常來的地方，尤其是沒有加班的夜晚。
+
+珞塔、阿格妮絲和蒂利安偶爾會一起來這裡吃點東西，喝杯酒，順便把一整天在公司累積的垃圾情緒全部丟掉。
+
+有時候聊工作，有時候只是單純發呆。
+
+推開門時，熟悉的鈴鐺聲輕輕響起。
+
+空氣裡混著紅酒、香料與煎烤食物的味道，吧台後方還放著老爵士樂。幾桌客人低聲聊天，整間店始終維持著那種很舒服的溫度。
+
+「嗨，我的女孩們」吧台後方的男人立刻抬起頭。
+
+老闆是個很有個性的波多黎各人，留著短短鬍子與捲髮，身材壯得像隨時能去打拳擊，但笑起來時卻又帶著一種很豪爽的親切感。
+
+他看見她們時，立刻揚起手。「今天怎麼這麼晚？」
+
+「被工作折磨。」阿格妮絲很自然地回答。
+
+老闆立刻發出一聲「我就知道」的笑。
+
+而他甚至不用問，就直接替她們把常坐的位置留了出來。那是靠窗的一個小角落，也是她們每次來都會坐的位置。
+
+珞塔坐下時，熟悉的安心感立刻出現。
+
+老闆一邊替她們倒水，一邊左右看了看。
+
+「嗯？」他挑起眉。「今天怎麼少一個？」
+
+空氣稍微安靜了一下。
+
+珞塔和阿格妮絲對視一眼，最後是珞塔先開口。「蒂利安現在在休養。」
+
+老闆原本還帶笑的表情立刻停住。「什麼意思？」
+
+於是她們慢慢把發生的事情說了一遍。從樓梯摔下去，到骨折，再到現在正在醫院休息。
+
+老闆越聽眉頭皺得越深，最後甚至還低低啐爾了一句西班牙語，語氣裡甚至有種很真實的不捨。
+
+因為蒂利安平常每次來都會笑著跟他聊天，偶爾還會偷偷抱怨公司那些神經病。
+
+「她現在還好嗎？」
+
+阿格妮絲點點頭。「目前沒事了，就是得休息一陣子。」
+
+老闆這才稍微鬆口氣，接著他很快抬起手。
+
+「今晚第一輪我請。」
+
+阿格妮絲立刻皺眉，「不要又少算。」
+
+「不不不。」老闆伸出手指頭擺了擺「我店裡不接受討價還價。」
+
+吧台後方播放的老爵士樂混著玻璃杯碰撞聲，暖黃色燈光落在木桌與紅酒杯上，把整間店照得很溫暖。
+
+熱騰騰的燉飯與烤海鮮被端上桌時，兩人才後知後覺發現自己其實已經餓過頭了。
+
+「我今天根本沒吃午餐。」，阿格妮絲低頭切著盤裡的烤雞，語氣裡帶著一點疲憊後的放鬆。
+
+珞塔笑著喝了口酒。
+
+而就在這時，珞塔忽然想到什麼似地拿起手機。「要不要打給蒂利安？」
+
+阿格妮絲點了點頭。
+
+於是幾秒後，視訊電話很快被接通。
+
+畫面先是晃了幾下，接著才終於出現蒂利安那張沒什麼血色、卻還是努力露出笑容的臉。
+
+「嗨……」她聲音壓得非常小。
+
+珞塔立刻皺眉。「妳幹嘛像偷打電話？」
+
+蒂利安立刻比了個噓的手勢，然後默默把鏡頭往旁邊轉。畫面裡，一旁的摺疊陪病椅上，菲爾正歪著頭睡著。
+
+他大概是真的累壞了。
+
+身上外套隨意披在身上，眉頭即使睡著了都還微微皺著，而病房昏暗燈光下，他整個人看起來比平常疲憊很多。
+
+珞塔和阿格妮絲瞬間安靜了。
+
+蒂利安這才小小聲地說，「他剛剛才睡著，我不敢把他吵醒。」
+
+可她話才剛說完，就立刻又緊張地看向旁邊，深怕把菲爾弄醒。
+
+最後三人乾脆改成一邊開著視訊、一邊用手機打字聊天。餐桌這頭的珞塔和阿格妮絲低頭邊吃東西邊回訊息。
+
+病房那頭的蒂利安則抱著手機縮在病床上偷笑。
+
+「艾迪今天是不是又發瘋了？」
+「他說要讓我發光。」
+「噁心死了哈哈哈哈。」
+「他剛剛量珞塔腰圍量超久。」
+「講到這個，我也突然吃不下了。」
+
+三人的訊息一條一條跳出來。
+
+隔著手機螢幕、隔著城市夜晚與病房燈光，卻莫名讓人安心，好像她們又重新坐回同一張桌子旁邊。
+
+只是這次。
+
+有人的酒換成清水。
+
+有人的抱怨變成打字。
+
+而病房角落，還有一個終於累到睡著的人正安靜陪著她們最重要的朋友。  
+</script>
+
+      <!-- =========================
+           小說正文結束
+      ========================= -->
+
+      <div class="chapter-ending">
+        END OF CHAPTER 13
+      </div>
+
+    </article>
+
+    <!-- 上一章與下一章 -->
+
+    <nav class="chapter-bottom-navigation">
+
+      <a href="omn-12.html">
+        ← PREVIOUS · CHAPTER 12
+      </a>
+
+      <a href="omn-14.html">
+        NEXT · CHAPTER 14 →
+      </a>
+
+    </nav>
+
+    <!-- 留言區 -->
+
+    <section class="chapter-comments">
+
+      <h2>Readers' Notes</h2>
+
+      <p class="chapter-comments-description">
+        Leave your thoughts within the archive.
+      </p>
+
+      <iframe
+        src="https://script.google.com/macros/s/AKfycbzBm39IqxbCQGk3Th2T6lR0eBxl9tFafBmEsKtnKP5paCqUdiP7wb1mpLK53hRLxWLw/exec?chapter=omn-13"
+        title="OMN Chapter 13 Comments"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- =========================
+     標題圖自動顯示
+========================= -->
+
+<script>
+
+const chapterCover = document.getElementById("chapter-cover");
+const chapterImage = document.getElementById("chapter-image");
+
+const imageUrl = chapterCover.dataset.src.trim();
+
+if (
+  imageUrl &&
+  !imageUrl.startsWith("【")
+) {
+
+  chapterCover.addEventListener("load", () => {
+    chapterImage.hidden = false;
+  });
+
+  chapterCover.addEventListener("error", () => {
+    chapterImage.hidden = true;
+  });
+
+  chapterCover.src = imageUrl;
+
+}
+
+</script>
+
+<!-- =========================
+     原稿呈現
+     自動保留文字排版
+     自動置中場景分隔符號
+========================= -->
+
+<script>
+
+const original = document
+  .getElementById("chapter-original")
+  .textContent
+  .replace(/^\n/, "")
+  .replace(/\n$/, "");
+
+const content = document
+  .getElementById("chapter-content");
+
+const sections = original.split(
+  /^([ \t]*✦[ \t]*|[ \t]*———[ \t]*|\(加一個符號）)$/m
+);
+
+sections.forEach((section, index) => {
+
+  if (index % 2 === 1) {
+
+    const separator = document.createElement("span");
+
+    if (section.trim() === "———") {
+
+      separator.className = "scene-dash";
+      separator.textContent = "———";
+
+    } else {
+
+      separator.className = "scene-break";
+      separator.textContent = "✦";
+
+    }
+
+    content.appendChild(separator);
+
+  } else {
+
+    content.appendChild(
+      document.createTextNode(section)
+    );
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
