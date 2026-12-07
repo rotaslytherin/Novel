@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<title>Chapter 16 — The Art of Wandering | OMN | RotaRS</title>
+
+<link rel="stylesheet" href="../../../style.css?v=5">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #211811;
+  color: #e9ddcc;
+  font-family: "Noto Serif TC", serif;
+}
+
+.chapter-main {
+  min-width: 0;
+  padding-top: calc(var(--header-height, 100px) + 40px);
+  padding-bottom: 90px;
+}
+
+/* =========================
+   上方章節導覽
+========================= */
+
+.chapter-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.chapter-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+}
+
+.chapter-navigation a:hover {
+  color: #fff2df;
+}
+
+.chapter-navigation a:focus-visible {
+  outline: 2px solid #c9b69b;
+  outline-offset: 5px;
+}
+
+/* =========================
+   羊皮紙閱讀區
+========================= */
+
+.chapter-paper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 65px 65px 75px;
+
+  background-color: #c7b49a;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% 25%,
+      rgba(246,231,208,.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #d3c1a8 0%,
+      #c7b49a 52%,
+      #b8a187 100%
+    );
+
+  border: 1px solid #8c745d;
+
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 35px rgba(84,59,39,.06);
+}
+
+.chapter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(91,65,45,.35);
+  pointer-events: none;
+}
+
+/* =========================
+   章節標題
+========================= */
+
+.chapter-heading {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 65px;
+  text-align: center;
+}
+
+.chapter-series {
+  margin: 0 0 24px;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.chapter-number {
+  margin: 0 0 12px;
+  color: #725844;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.chapter-title {
+  margin: 0;
+  color: #35251c;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.chapter-heading-rule {
+  width: 100px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: rgba(91,65,45,.5);
+}
+
+/* =========================
+   章節標題圖
+========================= */
+
+.chapter-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 55px;
+}
+
+.chapter-image[hidden] {
+  display: none;
+}
+
+.chapter-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* =========================
+   正文
+   保留原稿換行、空格及空行
+========================= */
+
+.chapter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  color: #382a21;
+  font-family: "Noto Serif TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.25;
+  letter-spacing: .5px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* =========================
+   星星場景分隔符號
+========================= */
+
+.scene-break {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   長破折號場景分隔符號
+========================= */
+
+.scene-dash {
+  display: block;
+  margin: 35px auto;
+  text-align: center;
+  color: #80654e;
+  letter-spacing: 3px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* =========================
+   章節結尾
+========================= */
+
+.chapter-ending {
+  margin: 65px auto 0;
+  text-align: center;
+  color: #765d49;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   下方章節導覽
+========================= */
+
+.chapter-bottom-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.chapter-bottom-navigation a {
+  color: #c9b69b;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.chapter-bottom-navigation a:hover {
+  color: #fff2df;
+}
+
+/* =========================
+   留言區
+========================= */
+
+.chapter-comments {
+  margin-top: 55px;
+  padding: 35px 25px;
+  border: 1px solid rgba(201,182,155,.35);
+  background: rgba(0,0,0,.12);
+}
+
+.chapter-comments h2 {
+  margin: 0 0 12px;
+  color: #e9ddcc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.chapter-comments-description {
+  margin: 0 0 25px;
+  color: #c9b69b;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.chapter-comments iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+  border: 0;
+  background: transparent;
+}
+
+/* =========================
+   iPad
+========================= */
+
+@media (min-width:701px) and (max-width:1100px) {
+
+  .chapter-paper {
+    padding: 55px 40px 65px;
+  }
+
+  .chapter-content {
+    font-size: 16px;
+    line-height: 2.2;
+  }
+
+}
+
+/* =========================
+   手機
+========================= */
+
+@media (max-width:700px) {
+
+  .chapter-main {
+    padding-top: calc(var(--header-height,100px) + 25px);
+    padding-bottom: 110px;
+  }
+
+  .chapter-navigation a {
+    font-size: 13px;
+  }
+
+  .chapter-paper {
+    padding: 45px 23px 55px;
+  }
+
+  .chapter-paper::before {
+    inset: 8px;
+  }
+
+  .chapter-heading {
+    margin-bottom: 45px;
+  }
+
+  .chapter-series {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .chapter-number {
+    font-size: 16px;
+  }
+
+  .chapter-title {
+    font-size: 40px;
+  }
+
+  .chapter-image {
+    margin-bottom: 35px;
+  }
+
+  .chapter-content {
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+  }
+
+  .scene-break,
+  .scene-dash {
+    margin: 35px auto;
+  }
+
+  .chapter-comments {
+    padding: 25px 12px;
+  }
+
+  .chapter-comments iframe {
+    min-height: 650px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body class="characters-page">
+
+<div class="site">
+
+  <!-- 網站標頭 -->
+
+  <header class="site-header">
+
+    <a href="../../../home.html" class="brand">
+
+      <img
+        src="../../../images/IMG_1497.png"
+        alt="RotaRS Logo"
+        class="brand-logo"
+      >
+
+      <div class="brand-text">
+        <span class="brand-name">RotaRS</span>
+        <span class="brand-subtitle">THE LITERARY ARCHIVE</span>
+      </div>
+
+    </a>
+
+  </header>
+
+  <!-- 側邊導覽 -->
+
+  <aside class="sidebar">
+
+    <nav class="sidebar-nav" aria-label="Main Navigation">
+
+      <a href="../../../home.html" class="nav-link">
+        HOME
+      </a>
+
+      <a href="../../../library.html" class="nav-link">
+        LIBRARY
+      </a>
+
+      <a href="../../../characters.html" class="nav-link">
+        CHARACTERS
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">ROTA SILVER</div>
+
+  </aside>
+
+  <!-- 主要閱讀區 -->
+
+  <main class="main-content chapter-main">
+
+    <nav class="chapter-navigation">
+
+      <a href="../novel-omn.html">
+        ← BACK TO OMN
+      </a>
+
+      <a href="omn-15.html">
+        PREVIOUS · CHAPTER 15
+      </a>
+
+    </nav>
+
+    <article class="chapter-paper">
+
+      <header class="chapter-heading">
+
+        <p class="chapter-series">OMN</p>
+
+        <p class="chapter-number">CHAPTER 16</p>
+
+        <h1 class="chapter-title">The Art of Wandering</h1>
+
+        <div
+          class="chapter-heading-rule"
+          aria-hidden="true"
+        ></div>
+
+      </header>
+
+      <!-- =========================
+           標題圖網址放置區
+      ========================= -->
+
+      <div class="chapter-image" id="chapter-image" hidden>
+
+        <img
+          id="chapter-cover"
+          data-src="【在這裡貼上標題圖網址】"
+          alt="The Art of Wandering"
+        >
+
+      </div>
+
+      <!-- =========================
+           小說正文開始
+      ========================= -->
+
+      <div class="chapter-content" id="chapter-content"></div>
+
+<script type="text/plain" id="chapter-original">
+清晨六點半，維也納還帶著冬末殘留的冷意。
+
+旅館外牆被初升的陽光慢慢染成柔和的奶油色，街道比紐約安靜許多，偶爾只有電車滑過軌道時發出的金屬摩擦聲，沿著石板路輕輕傳開。街角的花店正在把一桶桶鬱金香搬到門外，麵包店的櫥窗也才剛點亮燈，玻璃上映著一層淡淡的晨霧。
+
+珞塔站在旅館門口，雙手插進米白色羊毛大衣口袋裡，圍巾鬆鬆地繞著脖子。她仰頭望向眼前一棟棟十九世紀留下來的建築，雕花窗框、鐵製陽台與米黃色立面，在晨光下像一幅尚未完全甦醒的畫。
+
+不到兩分鐘，旅館旋轉門再次轉動，阿格妮絲走了出來。
+
+她今天沒有穿工作時慣用的俐落西裝，而是一件駝色長版大衣，裡面搭著深灰色高領毛衣與黑色長褲，長髮自然披散在肩後，少了幾分公關主管的銳利，多了一點旅行時才看得到的輕鬆自在。
+
+兩人相視一笑，沒有多說什麼，便一起沿著街道慢慢往前走。
+
+旅館原本提供早餐，但昨晚整理資料時她們不約而同地提議，既然難得來到維也納，就不要把第一個完整的早晨留在自助餐廳裡。
+
+城市本身，就是最好的早餐。
+
+街上的行人不多，大部分都是趕著上班的人。有人牽著狗快步穿越路口，有人抱著還冒著熱氣的麵包走進公寓，幾位學生騎著腳踏車從她們身旁經過，制服外套被晨風吹得微微鼓起。
+
+珞塔的腳步不快，目光卻一直停留在街道兩旁「這裡真的很漂亮。」
+
+阿格妮絲順著她的視線望去，她們在一間賣麵包的店鋪外面看著正在店裡睡覺的柯基犬，畫面彷彿是某個童話故事一樣。
+
+走過兩個街口後，一間轉角餐館吸引了她們的注意。
+
+大片落地窗裡已經坐了將近八成滿的客人。木質桌椅整齊排列，開放式吧檯後方的咖啡機正持續冒著蒸氣，服務生熟練地端著餐盤穿梭其間。門口的小黑板用粉筆寫著今日早午餐菜單，德文下面貼心地附著英文版本。
+
+沒有華麗裝潢，也不是任何旅遊書上的知名餐廳，卻有一種屬於當地人的日常節奏。
+
+珞塔停下腳步「這間？」
+
+阿格妮絲朝窗內看了一眼。一位老先生正悠閒地翻著報紙，隔壁桌是一對年輕夫妻，小女孩坐在兒童椅上，一邊晃著雙腳，一邊認真研究盤子裡的可頌。靠窗的位置則坐著幾位穿著時髦的年輕人，一邊吃早餐，一邊攤開筆電討論著什麼。
+
+她點點頭「如果本地人都願意一大早排隊，那通常不會太差。」
+
+珞塔忍不住笑了「很有道理。」
+
+阿格妮絲伸手推開木門，門上的黃銅鈴鐺發出一聲清脆的輕響，一股剛出爐麵包與奶油交織的香氣迎面而來。
+
+服務生抬起頭，露出熟練而自然的笑容。
+
+「Guten Morgen.」
+
+阿格妮絲也笑著回應，服務生帶著她們朝窗邊走去。晨光穿過玻璃，靜靜落在桌面，也落在她們剛剛展開的維也納第一個完整早晨。
+
+服務生將兩份菜單放在桌上，替她們倒了水。珞塔低頭研究著菜單上的德文，雖然每一道料理下方都附有英文說明，她仍然對那些陌生的單字充滿興趣，甚至拿出手機查詢了幾個發音。
+
+「我覺得我回紐約之前應該可以學會點餐。」她認真地說。
+
+阿格妮絲翻過一頁菜單，「妳昨天也是這麼說的，然後在旅館櫃檯跟人家說了法文的謝謝。」
+
+「那是因為我太累了。」
+
+「當然。」阿格妮絲若無其事地端起水杯，嘴角卻藏不住笑意。
+
+最後，珞塔點了一份維也納式早餐，搭配水煮蛋、奶油、杏桃果醬與剛出爐的皇帝麵包，另外要了一杯維也納米朗琪咖啡。阿格妮絲則選擇了煙燻鮭魚、炒蛋與酸種麵包，兩人還額外點了一份蘋果捲，打算一起分著吃。
+
+等待餐點的期間，阿格妮絲拿出手機確認今天的行程。AURELINE 將正式的工作安排從隔天開始，今天除了幾封需要回覆的電子郵件之外，並沒有任何必須出席的活動。她昨晚已經與當地的合作窗口確認過接下來幾天的時間，暫時也沒有需要親自處理的事情。
+
+「所以，」她將手機放回桌面，「今天我們可以當一天毫無生產力的觀光客。」
+
+珞塔的眼睛頓時亮了起來，「完全沒有工作？」
+
+「只要妳不突然對路邊哪棟建築產生興趣，然後開始查它的歷史，最後寫出一篇三千字的文章。」
+
+「那叫職業素養。」
+
+「那叫職業病，親愛的。」
+
+珞塔笑著拿起水杯，隔著桌面輕輕碰了一下阿格妮絲的杯子，彷彿兩人剛剛達成了某項極為重要的協議。
+
+餐點很快便送了上來。皇帝麵包的表面烤得金黃酥脆，掰開時還帶著溫熱的氣息，珞塔抹上一層奶油與杏桃果醬，才吃了第一口，便立刻將剩下的半塊遞到阿格妮絲面前。
+
+「妳一定要吃這個。」
+
+阿格妮絲低頭咬了一口，細細咀嚼了幾下，隨後默默將自己盤子裡的一片煙燻鮭魚放進珞塔的餐盤。這幾乎是她們多年來一起用餐的固定模式，無論點了什麼，最後總會有一部分食物出現在對方的盤子裡。
+
+阿格妮絲放在桌上的手機忽然震動了一下。她低頭看了一眼，原本正準備拿起咖啡杯的手稍微停頓，臉上隨即浮現一抹笑意。
+
+吉姆傳來了一張照片。
+
+照片裡是紐約夜晚的街景，街道上還有不少車輛，玻璃窗映著室內暖黃色的燈光。
+
+「妳那裡應該已經早上了。早餐吃了嗎？」
+
+阿格妮絲拿起手機，將桌上的餐點與窗外的街景一起拍了進去，傳給遠在大西洋另一端的男人。
+
+「正在吃。今天打算當個觀光客。」
+
+吉姆的回覆很快便出現在螢幕上。「很好，記得多拍一些照片給我。」
+
+「你還不睡？」
+
+「正準備睡，想先跟妳說聲早安。」
+
+阿格妮絲看著那行文字，拇指在螢幕上停留了一會兒，才慢慢打下回覆。
+
+「那麼，晚安，紐約先生。」
+
+「早安，維也納小姐。」
+
+她笑著將手機反扣在桌面，重新拿起咖啡杯，卻發現坐在對面的珞塔正托著下巴，一臉興致盎然地望著自己。
+
+「幹嘛？」
+
+「我什麼都沒說啊。」
+
+「妳的表情已經說了很多。」
+
+珞塔忍著笑，低頭切了一小塊蘋果捲，「我只是覺得今天的早餐好像特別甜。」
+
+阿格妮絲毫不客氣地伸手，將她剛切好的那塊蘋果捲叉走。「那妳少吃一點。」
+
+「喂！」
+
+兩人的笑聲融入餐館逐漸熱鬧起來的交談聲中。
+✦  
+早餐結束時已經接近上午九點。她們沒有特別規劃目的地，只在手機地圖上確認了旅館的大致方向，便沿著街道漫無目的地散步。
+
+沿街的櫥窗陸續亮起，服飾店的店員正在整理展示架，花店門口擺滿了各種顏色的鬱金香與水仙，幾間歷史悠久的商店仍保留著手工繪製的招牌，金色字體在深色木板上顯得格外典雅。
+
+珞塔幾乎每走一小段路便會停下來拍照。她喜歡那些建築物二樓以上的雕花窗框，也喜歡藏在巷弄深處的小型庭院，甚至連街邊排列整齊的老式門鈴都能讓她研究上好一會兒。
+
+阿格妮絲起初還會站在原地等她，後來乾脆也拿出手機，替她拍下那些仰著頭欣賞建築的模樣。
+
+經過一間古董商店時，兩人同時被櫥窗裡一組深綠色的瓷器吸引了目光。那是一套帶有細緻金邊的咖啡杯，杯身繪著小巧的植物圖案，旁邊還擺著幾只銀製茶匙與一座看起來頗有年代的座鐘。
+
+「這個放在妳家一定很好看。」阿格妮絲說。
+
+珞塔彎下腰看了一眼標價，隨即直起身體，「它放在這裡也很好看。」
+
+阿格妮絲忍不住笑了出來，伸手挽住她的手臂，將依依不捨的女人從櫥窗前帶走。
+
+午後，她們找了一間具有傳統維也納風格的咖啡館休息。高挑的天花板、深紅色絨布座椅、大理石桌面與古老的吊燈，讓整間咖啡館彷彿停留在另一個年代。服務生穿著白襯衫與黑色背心，端著銀色托盤，將咖啡與一小杯清水放在她們面前。
+
+兩人點了一份薩赫蛋糕，坐在窗邊休息。走了大半天的雙腿終於得到解放，珞塔舒服地靠向椅背，望著窗外往來的行人。
+
+「我覺得我們應該每年都安排一次這樣的旅行。」
+
+阿格妮絲拿著小叉子，切下一角巧克力蛋糕，「不帶工作？」
+
+「不帶工作。」
+
+「不帶電腦？」
+
+珞塔遲疑了一下。
+
+「……電腦還是可以帶吧。」
+
+阿格妮絲露出一副早就知道的表情，「那就把妳留在紐約。」
+
+「妳好狠心。」
+
+她們笑了起來，隨後又聊起過去曾經一起去過的地方，談論那些因為工作太忙而始終沒有實現的旅行計畫。阿格妮絲想去義大利南部度過一個真正悠閒的夏天，珞塔則一直對蘇格蘭的古堡與高地念念不忘。兩人甚至開始認真討論未來可以一起租下一棟鄉間小屋，什麼行程都不安排，只負責採買食物、喝酒、閱讀與睡覺。
+
+談話間，阿格妮絲的手機偶爾亮起幾封工作郵件，她簡單確認內容，將不急迫的事情留待隔天處理。珞塔也翻閱了今天拍攝的照片，挑了幾張特別喜歡的傳給遠在紐約的蒂利安。
+
+沒過多久，蒂利安便回傳了一張自己坐在沙發上的照片。受傷的腿被妥善墊高，身旁的茶几擺滿零食、飲料與遙控器，照片角落還能看見菲爾的手臂。
+
+「謝謝妳們特地讓一個行動不便的人知道外面的世界有多美好。」
+
+珞塔笑得差點被咖啡嗆到，連忙將手機遞給阿格妮絲。
+  
+阿格妮絲看完訊息，直接拿起自己的手機拍了一張薩赫蛋糕的特寫。
+
+「我們會替你好好享受的。」
+
+蒂利安回傳了一個哭臉的表情符號，兩個女人坐在咖啡館裡笑了好一陣子。
+✦
+離開咖啡館時，夕陽已經斜斜地落在街道另一端，將整排古典建築染上一層溫暖的金橘色。冬末的日照時間仍然不長，隨著太陽逐漸西沉，空氣中的寒意也變得明顯起來。沿街商店陸續點亮櫥窗裡的燈，幾輛電車載著下班的人們緩緩駛過，車窗映著尚未完全暗下來的天空。
+
+回到旅館時，大廳已經亮起了燈，幾位剛抵達的旅客正在櫃檯辦理入住，壁爐旁的休息區坐著兩名正在閱讀報紙的老先生。兩人穿過大廳，搭上電梯，在各自的樓層道別，約好明天早晨再一起吃早餐。
+
+阿格妮絲回到房間後，隨手將購物紙袋放在玄關旁，脫下大衣與圍巾，整個人毫無形象地倒在床上。走了一整天的雙腿終於得到休息，她舒服地伸展了一下身體，才從口袋裡摸出手機。
+
+紐約那頭正值上午，吉姆在不久前傳來了一則訊息。
+
+「觀光客小姐，今天過得怎麼樣？」
+
+阿格妮絲翻閱著相簿裡累積了一整天的照片，挑了幾張街景、教堂與咖啡館的照片傳給他，最後附上剛才回程時拍攝的夕陽。
+
+「非常好，不過我現在嚴重懷疑自己明天還能不能穿高跟鞋。」
+
+「走了很多路？」
+
+「快兩萬步。珞塔對這裡的每一扇窗戶都很有興趣。」
+
+「看來妳找到了一位相當有毅力的旅伴。」
+
+阿格妮絲笑著翻了個身，趴在床上繼續回覆訊息。她又傳了一張珞塔下午替她拍攝的照片，照片中的她站在街角，駝色大衣微微敞開，長髮被風吹得有些凌亂，身後是一整排沐浴在陽光下的古典建築。
+
+吉姆過了一會兒才回覆。
+
+「這張我可以收藏嗎？」
+
+阿格妮絲望著螢幕，忍不住笑了起來。
+
+「你不是已經收到照片了嗎？」
+
+「我覺得還是應該徵求一下本人的同意。」
+
+「那好吧，特別批准。」
+
+「Thank you, gorgeous.」
+
+她將臉埋進柔軟的枕頭裡笑了一會兒，兩人就這樣有一搭沒一搭地聊著，從維也納的咖啡談到紐約的天氣，直到吉姆必須準備下一場會議，才暫時結束了對話。
+✦
+與此同時，另一個樓層的珞塔也回到了自己的房間。
+
+房卡感應器發出一聲輕響，珞塔推開房門，室內瀰漫著濃郁的玫瑰香氣，暖氣開得有些過高，浴室的玻璃門上還殘留著尚未散去的水氣。
+克莉希顯然剛洗完澡，身上穿著白色浴袍，頭髮用毛巾包裹起來，正坐在梳妝台前敷臉。桌面幾乎被她的保養品占滿，從精華液、乳霜到各式瓶瓶罐罐，連原本放置在一旁的旅館便條紙都被挪到了角落。明天預計穿著的服裝已經掛在衣櫃外側，搭配的首飾與手提包也整齊地擺放在一旁。
+
+聽見房門開啟的聲音，克莉希透過鏡子瞥了珞塔一眼，隨即收回視線，繼續用指腹撫平面膜邊緣的皺褶。
+珞塔也沒有開口，逕自走向自己的床位，將購物紙袋放下，脫去身上的大衣與圍巾。原先在回程路上還十分愉快的心情，在踏進房間後便不自覺地收斂了許多。
+
+她打開衣櫃，發現早晨特意留下的幾個空衣架已經掛上了克莉希的衣服，自己的大衣則只能勉強塞進剩餘的空間。
+
+「這些衣架妳都要用嗎？」珞塔開口問道。
+
+克莉希拿起手機看了一眼時間，才慢條斯理地回答，「我的衣服不能一直放在行李箱裡，會皺。」
+
+「我也有衣服需要掛。」
+
+「妳可以請櫃檯再送幾個上來。」
+
+珞塔望著衣櫃裡幾乎被占滿的空間，沒有立刻回話。她將其中兩件克莉希的衣服往旁邊挪了些，騰出足夠的位置掛上自己的大衣。
+
+克莉希從鏡子裡看見她的動作，眉頭微微皺起，「小心一點，那件衣服明天要穿。」
+
+「我知道自己在做什麼。」
+
+珞塔關上衣櫃，轉身回到床邊整理今天買來的東西。克莉希揭下面膜，將它扔進垃圾桶，目光不經意地掃過那幾個印有不同商店名稱的紙袋。
+
+「看來妳今天玩得挺開心的。」
+
+珞塔將新買的筆記本從紙袋裡取出，淡淡地應了一聲
+
+「難得來一趟維也納，確實應該好好把握機會。」克莉希拿起桌上的精華液，語氣聽起來漫不經心，「畢竟也不是每個人都有這麼好的待遇，能跟著公關部的人到處走。」
+
+珞塔抬起眼睛，望向梳妝台前的女人。
+
+「今天沒有安排工作，所有人都可以自由活動。」
+
+「我知道啊。」克莉希透過鏡子與她對視，唇角浮現一抹淺淡的笑意，「我只是覺得妳運氣很好。」
+
+「如果妳想出去逛逛，應該也沒有人攔著妳。」
+
+克莉希臉上的笑容淡了幾分。她旋緊精華液的瓶蓋，將瓶子放回桌面，沒有再接話。
+
+珞塔也無意繼續這場毫無意義的對話。她從行李箱裡拿出換洗衣物與自己的盥洗用品，經過梳妝台時，看了一眼那片已經沒有多少空間的桌面，最後直接將東西帶進浴室。
+關上門後，她才輕輕吐出一口氣。
+
+她實在不明白，為什麼有些人總能將一件再普通不過的事情，變成令人不愉快的話題。她與阿格妮絲不過是在正式工作開始前一起度過了一天，克莉希卻連這樣的事情都能拿來暗示些什麼。
+
+珞塔打開水龍頭，伸手試了試水溫。今天在維也納留下的回憶足夠美好，她並不打算讓克莉希幾句令人不快的話破壞自己的心情。等她洗完澡走出浴室時，克莉希已經換上睡衣，坐在床上翻閱明天的活動資料。珞塔將濕毛巾掛好，拿著自己的保養品走向梳妝台，卻發現那些瓶瓶罐罐依舊占據著原本的位置。
+
+她索性拿了一條乾淨的小毛巾鋪在床頭櫃上，將自己的東西一一放好，坐在床沿完成簡單的保養程序。
+
+房間裡安靜得只剩下紙張翻動的聲音。兩張相隔不遠的單人床之間彷彿存在著一道無形的界線，除了必要的生活空間之外，誰也沒有興趣踏進對方的領域。
+珞塔拿出筆記型電腦，戴上眼鏡，開始確認明天的採訪資料。過了一會兒，放在身旁的手機亮了起來，是阿格妮絲傳來的訊息。
+
+「明天早上見？」
+
+珞塔看著螢幕，臉上終於重新有了笑容，「好，記得叫我。」
+
+「妳最好給我自己起床。」
+
+她忍著笑意回傳了一個親吻的表情符號，隨後將手機放回床頭。
+
+另一張床上的克莉希抬頭看了她一眼，神情冷淡地戴上耳機，重新低頭閱讀手中的資料。
+珞塔沒有注意到她的目光，將今天買來的新筆記本翻至第一頁，開始抄寫明日預計採訪的幾位人士姓名。窗簾尚未完全拉攏，維也納的夜色透過縫隙落進室內，遠處偶爾傳來電車駛過軌道的聲音。
+
+她們抵達維也納才第二天，而接下來還有相當長的一段時間，必須共用這個房間。
+</script>
+
+      <!-- =========================
+           小說正文結束
+      ========================= -->
+
+      <div class="chapter-ending">
+        END OF CHAPTER 16
+      </div>
+
+    </article>
+
+    <!-- 上一章與下一章 -->
+
+    <nav class="chapter-bottom-navigation">
+
+      <a href="omn-15.html">
+        ← PREVIOUS · CHAPTER 15
+      </a>
+
+      <a href="omn-17.html">
+        NEXT · CHAPTER 17 →
+      </a>
+
+    </nav>
+
+    <!-- 留言區 -->
+
+    <section class="chapter-comments">
+
+      <h2>Readers' Notes</h2>
+
+      <p class="chapter-comments-description">
+        Leave your thoughts within the archive.
+      </p>
+
+      <iframe
+        src="https://script.google.com/macros/s/AKfycbzBm39IqxbCQGk3Th2T6lR0eBxl9tFafBmEsKtnKP5paCqUdiP7wb1mpLK53hRLxWLw/exec?chapter=omn-16"
+        title="OMN Chapter 16 Comments"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+  </main>
+
+</div>
+
+<!-- =========================
+     標題圖自動顯示
+========================= -->
+
+<script>
+
+const chapterCover = document.getElementById("chapter-cover");
+const chapterImage = document.getElementById("chapter-image");
+
+const imageUrl = chapterCover.dataset.src.trim();
+
+if (
+  imageUrl &&
+  !imageUrl.startsWith("【")
+) {
+
+  chapterCover.addEventListener("load", () => {
+    chapterImage.hidden = false;
+  });
+
+  chapterCover.addEventListener("error", () => {
+    chapterImage.hidden = true;
+  });
+
+  chapterCover.src = imageUrl;
+
+}
+
+</script>
+
+<!-- =========================
+     原稿呈現
+     自動保留文字排版
+     自動置中場景分隔符號
+========================= -->
+
+<script>
+
+const original = document
+  .getElementById("chapter-original")
+  .textContent
+  .replace(/^\n/, "")
+  .replace(/\n$/, "");
+
+const content = document
+  .getElementById("chapter-content");
+
+const sections = original.split(
+  /^([ \t]*✦[ \t]*|[ \t]*———[ \t]*|\(加一個符號）)$/m
+);
+
+sections.forEach((section, index) => {
+
+  if (index % 2 === 1) {
+
+    const separator = document.createElement("span");
+
+    if (section.trim() === "———") {
+
+      separator.className = "scene-dash";
+      separator.textContent = "———";
+
+    } else {
+
+      separator.className = "scene-break";
+      separator.textContent = "✦";
+
+    }
+
+    content.appendChild(separator);
+
+  } else {
+
+    content.appendChild(
+      document.createTextNode(section)
+    );
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
